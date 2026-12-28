@@ -3,14 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HouseofMaestro — Marketing AIESEC in Indonesia</title>
+  <title>HouseofMaestro - Marketing AIESEC in Indonesia</title>
 
   <!-- Favicon (AIESEC Human) -->
   <link rel="icon" type="image/png" sizes="64x64" href="./assets/aiesec-human.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lato:wght@400;700;900&display=swap" rel="stylesheet" />
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="https://www.youtube.com/iframe_api"></script>
+
   <style>
     :root {
       --bg: #F4F6F9;
@@ -21,5 +23,881 @@
       --blue: #037EF3;
       --purple: #7552CC;
       --blue-soft: rgba(3, 126, 243, 0.1);
+      --ok: #059669;
+      --warn: #D97706;
+      --err: #DC2626;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', 'Lato', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .brand-logo {
+      height: 36px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--text);
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn, .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .nav-btn.active, .btn-primary {
+      background: var(--blue);
+      color: #FFFFFF;
+      border-color: var(--blue);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 80px;
+    }
+
+    .hidden { display: none !important; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .kpi-val {
+      font-size: 28px;
+      font-weight: 800;
+      margin-top: 6px;
+    }
+
+    .muted { color: var(--muted); font-size: 13px; }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-family: inherit;
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .toolbar input, .toolbar select { width: auto; min-width: 180px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    th { color: var(--muted); font-weight: 700; }
+
+    .skeleton {
+      background: linear-gradient(90deg, #E5E7EB 25%, #F3F4F6 50%, #E5E7EB 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.2s infinite;
+      border-radius: 12px;
+      height: 84px;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .toast-wrap {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toast {
+      background: #111827;
+      color: #FFFFFF;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.18);
+    }
+
+    .feedback-fab {
+      position: fixed;
+      left: 20px;
+      bottom: 20px;
+      z-index: 70;
+      background: var(--purple);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.55);
+      z-index: 80;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal {
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 24px;
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 860px) {
+      .video-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <button class="brand-btn" onclick="goHome()" title="Back to Home">
+      <img class="brand-logo" src="./assets/aiesec-human.png" alt="HouseofMaestro" />
+      <div>
+        <div class="brand-title">HouseofMaestro</div>
+        <div class="brand-sub">by Marketing AIESEC in Indonesia</div>
+      </div>
+    </button>
+
+    <nav class="nav-group" id="mainNav">
+      <button class="nav-btn active" data-view="home" onclick="switchView('home')">Home</button>
+      <button class="nav-btn" data-view="performance" onclick="switchView('performance')">LC Performance</button>
+      <button class="nav-btn" data-view="education" onclick="switchView('education')">Education</button>
+      <button class="nav-btn" data-view="xps" onclick="switchView('xps')">XPS</button>
+      <button class="nav-btn" data-view="profile" onclick="switchView('profile')">Profile</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- 1. WELCOME -->
+    <section id="view-welcome" class="card" style="text-align:center; padding:48px 24px;">
+      <p class="muted" style="text-transform:uppercase; letter-spacing:0.08em;">by Marketing AIESEC in Indonesia</p>
+      <h1 style="font-size:34px; margin:10px 0;">HouseofMaestro</h1>
+      <p class="muted" style="max-width:540px; margin:0 auto 24px;">
+        National learning hub, LC performance tracker, and XPS leaderboard for AIESEC in Indonesia marketing members.
+      </p>
+      <button class="btn btn-primary" onclick="switchView('verify')">Continue with Google</button>
+    </section>
+
+    <!-- 2. VERIFY / ONBOARDING -->
+    <section id="view-verify" class="card hidden" style="max-width:540px; margin:0 auto;">
+      <h2 style="margin-bottom:6px;">Verify & Onboard</h2>
+      <p class="muted" style="margin-bottom:18px;">Sign in with Google and enter your LC access code.</p>
+
+      <div id="gSignInBtn" style="margin-bottom:18px;"></div>
+
+      <form id="onboardingForm" style="display:flex; flex-direction:column; gap:12px;">
+        <input type="text" id="obFirstName" placeholder="First Name" required />
+        <input type="text" id="obLastName" placeholder="Last Name" required />
+        <input type="text" id="obNickname" placeholder="Nickname (shown on leaderboard)" required />
+
+        <input type="text" id="obLcSearch" list="lcList" placeholder="Search & select LC (e.g. Semarang)" required />
+        <datalist id="lcList"></datalist>
+
+        <select id="obHierarchy" onchange="syncRolePrefix()">
+          <option value="LCVP">LCVP</option>
+          <option value="TL">TL</option>
+          <option value="Manager">Manager</option>
+          <option value="Member">Member</option>
+        </select>
+        <input type="text" id="obRoleTitle" placeholder="Role Title (e.g. LCVP Brand & Marketing)" required />
+        <input type="text" id="obLcCode" placeholder="LC Access Code" required />
+
+        <button type="submit" class="btn btn-primary">Complete Verification</button>
+      </form>
+    </section>
+
+    <!-- 3. HOME -->
+    <section id="view-home" class="hidden">
+      <div class="grid-3" style="margin-bottom:20px;">
+        <div class="card">
+          <div class="muted">My XPS Score</div>
+          <div class="kpi-val" id="kpiXps">0.0</div>
+          <div class="muted" id="kpiMemberRank">Member Rank: -</div>
+        </div>
+        <div class="card">
+          <div class="muted">My LC Rank</div>
+          <div class="kpi-val" id="kpiLcRank">-</div>
+          <div class="muted" id="kpiLcName">LC: -</div>
+        </div>
+        <div class="card">
+          <div class="muted">Learning Progress</div>
+          <div class="kpi-val" id="kpiProgress">0%</div>
+          <div class="muted" id="kpiVideosDone">0 / 0 videos completed</div>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card" style="cursor:pointer;" onclick="switchView('performance')">
+          <h3>LC Performance</h3>
+          <p class="muted" style="margin-top:6px;">Dynamic datasets, monthly filters, semester & full term views.</p>
+        </div>
+        <div class="card" style="cursor:pointer;" onclick="switchView('education')">
+          <h3>Education Folder</h3>
+          <p class="muted" style="margin-top:6px;">Curated modules, 85% anti-skip watch tracking, bookmarks & notes.</p>
+        </div>
+        <div class="card" style="cursor:pointer;" onclick="switchView('xps')">
+          <h3>XPS Rankings</h3>
+          <p class="muted" style="margin-top:6px;">Top 30 members and Top 10 LCs (65% Performance + 35% Progress).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. LC PERFORMANCE -->
+    <section id="view-performance" class="hidden">
+      <div class="card">
+        <h2 style="margin-bottom:12px;">LC Performance</h2>
+        <div class="toolbar">
+          <select id="perfDatasetSelect" onchange="loadPerformance()"></select>
+          <select id="perfPeriodSelect" onchange="renderPerfTable()">
+            <option value="ALL">All Periods</option>
+            <option value="MONTHLY">Monthly</option>
+            <option value="SEMESTER">Semester</option>
+            <option value="TERM">Full Term</option>
+          </select>
+          <input type="text" id="perfSearch" placeholder="Filter LC..." oninput="renderPerfTable()" />
+        </div>
+        <div id="perfSkeleton" class="skeleton hidden"></div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>LC</th>
+                <th>Period</th>
+                <th>Metric</th>
+                <th>Value</th>
+              </tr>
+            </thead>
+            <tbody id="perfTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. EDUCATION -->
+    <section id="view-education" class="hidden">
+      <div class="toolbar">
+        <input type="text" id="eduSearch" placeholder="Search title or topic..." oninput="renderVideoList()" />
+        <select id="eduFilter" onchange="renderVideoList()">
+          <option value="all">All</option>
+          <option value="unwatched">Unwatched</option>
+          <option value="completed">Completed</option>
+          <option value="bookmarked">Bookmarked</option>
+        </select>
+      </div>
+
+      <div class="video-grid">
+        <div class="card">
+          <div id="ytPlayerBox" style="aspect-ratio:16/9; background:#000; border-radius:12px; overflow:hidden;"></div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:14px;">
+            <div>
+              <h3 id="activeVideoTitle">Select a video</h3>
+              <p class="muted" id="activeVideoMeta">Watch at least 85% to complete.</p>
+            </div>
+            <button class="btn" id="bookmarkBtn" onclick="toggleBookmark()">Bookmark</button>
+          </div>
+
+          <div style="margin-top:14px;">
+            <strong>Key Takeaways</strong>
+            <p class="muted" id="activeTakeaways" style="margin-top:4px;">-</p>
+            <a id="activeResourceLink" href="#" target="_blank" rel="noopener" class="hidden" style="display:inline-block; margin-top:8px; color:var(--blue); font-size:13px;">Open Resource Deck / Brief</a>
+          </div>
+
+          <div style="margin-top:16px;">
+            <label class="muted" for="personalNotes"><strong>Personal Study Notes</strong> (autosaved)</label>
+            <textarea id="personalNotes" rows="4" placeholder="Write hooks, brief insights, or takeaways..." oninput="onNotesInput()"></textarea>
+            <div class="muted" id="notesStatus" style="margin-top:4px;">Saved locally</div>
+          </div>
+        </div>
+
+        <div class="card" id="videoListCard">
+          <h3 style="margin-bottom:12px;">Curriculum</h3>
+          <div id="videoSkeleton" class="skeleton hidden"></div>
+          <div id="videoList" style="display:flex; flex-direction:column; gap:10px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. XPS -->
+    <section id="view-xps" class="hidden">
+      <div class="toolbar">
+        <button class="btn btn-primary" id="tabXpsMembers" onclick="switchXpsTab('members')">Top 30 Members</button>
+        <button class="btn" id="tabXpsLc" onclick="switchXpsTab('lc')">Top 10 LCs</button>
+      </div>
+      <div class="card" style="overflow-x:auto;">
+        <div id="xpsSkeleton" class="skeleton hidden"></div>
+        <table id="xpsTable"></table>
+      </div>
+    </section>
+
+    <!-- 7. PROFILE -->
+    <section id="view-profile" class="hidden">
+      <div class="card" style="max-width:520px;">
+        <h2 style="margin-bottom:12px;">Member Profile</h2>
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <input type="text" id="profEmail" disabled />
+          <input type="text" id="profLc" disabled />
+          <input type="text" id="profNickname" placeholder="Nickname" />
+          <input type="text" id="profRoleTitle" placeholder="Role Title" />
+          <button class="btn btn-primary" onclick="saveProfile()">Save Profile</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <button class="feedback-fab" onclick="openFeedbackModal()">Report Issue</button>
+
+  <div class="modal-backdrop hidden" id="feedbackModal">
+    <div class="modal">
+      <h3>Report Issue / Feedback</h3>
+      <select id="fbCategory">
+        <option value="Bug">Bug</option>
+        <option value="Data Error">Data Error</option>
+        <option value="Video Issue">Video Issue</option>
+        <option value="Suggestion">Suggestion</option>
+        <option value="Complaint">Complaint</option>
+      </select>
+      <textarea id="fbMessage" rows="4" placeholder="Describe what happened..."></textarea>
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button class="btn" onclick="closeFeedbackModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="submitFeedback()">Send to Sheets</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap"></div>
+
+  <script>
+    const CONFIG = {
+      API_URL: 'PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE',
+      GOOGLE_CLIENT_ID: 'PASTE_YOUR_GOOGLE_OAUTH_CLIENT_ID_HERE'
+    };
+
+    const state = {
+      idToken: '',
+      profile: null,
+      videos: [],
+      progress: {},
+      notes: {},
+      activeVideoId: null,
+      perfDatasets: [],
+      perfRows: [],
+      xpsMembers: [],
+      xpsLc: [],
+      currentView: 'welcome',
+      notesTimer: null,
+      ytPlayer: null,
+      heartbeatTimer: null,
+      watchedSessionSec: 0,
+      lastPosSec: 0,
+      seekJumps: 0
+    };
+
+    function showToast(msg) {
+      const wrap = document.getElementById('toastWrap');
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => el.remove(), 3200);
+    }
+
+    function goHome() {
+      if (!state.profile) {
+        switchView('welcome');
+        return;
+      }
+      switchView('home');
+    }
+
+    function switchView(view) {
+      state.currentView = view;
+      document.querySelectorAll('main > section').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById('view-' + view);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.view === view);
+      });
+
+      if (view === 'performance' && state.profile) loadPerformance();
+      if (view === 'xps' && state.profile) loadXps();
+      if (view === 'profile' && state.profile) fillProfileForm();
+    }
+
+    function syncRolePrefix() {
+      const h = document.getElementById('obHierarchy').value;
+      const roleInput = document.getElementById('obRoleTitle');
+      if (!roleInput.value.trim()) roleInput.value = h + ' ';
+    }
+
+    async function apiGet(params) {
+      const url = CONFIG.API_URL + '?' + new URLSearchParams(params).toString();
+      const res = await fetch(url);
+      return res.json();
+    }
+
+    async function apiPost(payload) {
+      const res = await fetch(CONFIG.API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ ...payload, idToken: state.idToken })
+      });
+      return res.json();
+    }
+
+    window.onload = function () {
+      if (window.google && CONFIG.GOOGLE_CLIENT_ID.includes('.apps.googleusercontent.com')) {
+        google.accounts.id.initialize({
+          client_id: CONFIG.GOOGLE_CLIENT_ID,
+          callback: handleGoogleCredential
+        });
+        google.accounts.id.renderButton(document.getElementById('gSignInBtn'), {
+          theme: 'outline',
+          size: 'large'
+        });
+      }
+    };
+
+    async function handleGoogleCredential(response) {
+      state.idToken = response.credential;
+      showToast('Verifying Google account...');
+      const data = await apiGet({ action: 'bootstrap', idToken: state.idToken });
+      if (!data.ok) {
+        showToast(data.error || 'Verification failed');
+        return;
+      }
+      populateLcDatalist(data.lc_options || []);
+      if (data.needs_onboarding) {
+        switchView('verify');
+        showToast('Please complete LC onboarding');
+        return;
+      }
+      hydrateApp(data);
+      switchView('home');
+      showToast('Welcome back, ' + (state.profile.nickname || 'Member'));
+    }
+
+    function populateLcDatalist(options) {
+      const dl = document.getElementById('lcList');
+      dl.innerHTML = options.map(o => `<option value="${o.lc_id} - ${o.lc_name}"></option>`).join('');
+    }
+
+    function hydrateApp(data) {
+      state.profile = data.profile;
+      state.videos = (data.videos || []).filter(v => String(v.status).toLowerCase() === 'published');
+      state.progress = data.progress || {};
+      state.notes = data.notes || {};
+      state.perfDatasets = data.perf_datasets || [];
+
+      document.getElementById('kpiXps').textContent = Number(data.summary?.xps || 0).toFixed(1);
+      document.getElementById('kpiMemberRank').textContent = 'Member Rank: #' + (data.summary?.member_rank || '-');
+      document.getElementById('kpiLcRank').textContent = '#' + (data.summary?.lc_rank || '-');
+      document.getElementById('kpiLcName').textContent = 'LC: ' + (state.profile.lc_name || '-');
+
+      const doneCount = state.videos.filter(v => state.progress[v.video_id]?.completed).length;
+      const pct = state.videos.length ? Math.round((doneCount / state.videos.length) * 100) : 0;
+      document.getElementById('kpiProgress').textContent = pct + '%';
+      document.getElementById('kpiVideosDone').textContent = `${doneCount} / ${state.videos.length} videos completed`;
+
+      const dsSelect = document.getElementById('perfDatasetSelect');
+      dsSelect.innerHTML = state.perfDatasets.map(d => `<option value="${d.dataset_id}">${d.label}</option>`).join('');
+
+      renderVideoList();
+      if (state.videos.length && !state.activeVideoId) {
+        selectVideo(state.videos[0].video_id);
+      }
+    }
+
+    document.getElementById('onboardingForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const rawLc = document.getElementById('obLcSearch').value.trim();
+      const [lcId, ...rest] = rawLc.split(' - ');
+      const payload = {
+        action: 'register_member',
+        first_name: document.getElementById('obFirstName').value.trim(),
+        last_name: document.getElementById('obLastName').value.trim(),
+        nickname: document.getElementById('obNickname').value.trim(),
+        lc_id: (lcId || '').trim(),
+        lc_name: rest.join(' - ').trim(),
+        role_hierarchy: document.getElementById('obHierarchy').value,
+        role_title: document.getElementById('obRoleTitle').value.trim(),
+        lc_code: document.getElementById('obLcCode').value.trim()
+      };
+      const res = await apiPost(payload);
+      if (!res.ok) {
+        showToast(res.error || 'Invalid LC access code');
+        return;
+      }
+      showToast('Verified! Loading HouseofMaestro...');
+      const boot = await apiGet({ action: 'bootstrap', idToken: state.idToken });
+      if (boot.ok) {
+        hydrateApp(boot);
+        switchView('home');
+      }
+    });
+
+    function renderVideoList() {
+      const q = (document.getElementById('eduSearch').value || '').toLowerCase();
+      const filter = document.getElementById('eduFilter').value;
+      const list = document.getElementById('videoList');
+
+      const filtered = state.videos.filter(v => {
+        const matchText = `${v.title} ${v.module || ''} ${v.description || ''}`.toLowerCase().includes(q);
+        const prog = state.progress[v.video_id] || {};
+        const note = state.notes[v.video_id] || loadLocalNote(v.video_id);
+        if (filter === 'completed' && !prog.completed) return false;
+        if (filter === 'unwatched' && prog.completed) return false;
+        if (filter === 'bookmarked' && !note.bookmarked) return false;
+        return matchText;
+      });
+
+      list.innerHTML = filtered.map(v => {
+        const done = state.progress[v.video_id]?.completed ? 'Completed' : 'In Progress';
+        return `
+          <div class="card" style="padding:14px; cursor:pointer;" onclick="selectVideo('${v.video_id}')">
+            <div style="font-weight:700;">${v.title}</div>
+            <div class="muted">${v.module || 'Module'} - ${done}</div>
+          </div>
+        `;
+      }).join('') || '<p class="muted">No matching videos.</p>';
+    }
+
+    function selectVideo(videoId) {
+      const video = state.videos.find(v => String(v.video_id) === String(videoId));
+      if (!video) return;
+      state.activeVideoId = video.video_id;
+      state.watchedSessionSec = Number(state.progress[video.video_id]?.watched_sec || 0);
+      state.lastPosSec = 0;
+      state.seekJumps = 0;
+
+      document.getElementById('activeVideoTitle').textContent = video.title;
+      document.getElementById('activeVideoMeta').textContent = `Module: ${video.module || '-'} | Target: ${Math.round((Number(video.min_watch_pct || 0.85)) * 100)}%`;
+      document.getElementById('activeTakeaways').textContent = video.key_takeaways || '-';
+
+      const link = document.getElementById('activeResourceLink');
+      if (video.resources_url) {
+        link.href = video.resources_url;
+        link.classList.remove('hidden');
+      } else {
+        link.classList.add('hidden');
+      }
+
+      const localNote = loadLocalNote(video.video_id);
+      const serverNote = state.notes[video.video_id] || {};
+      const merged = {
+        notes: localNote.notes || serverNote.notes || '',
+        bookmarked: Boolean(localNote.bookmarked ?? serverNote.bookmarked)
+      };
+      document.getElementById('personalNotes').value = merged.notes;
+      document.getElementById('bookmarkBtn').textContent = merged.bookmarked ? 'Bookmarked' : 'Bookmark';
+
+      mountYoutubePlayer(video.youtube_id);
+    }
+
+    function mountYoutubePlayer(ytId) {
+      clearInterval(state.heartbeatTimer);
+      if (state.ytPlayer && state.ytPlayer.loadVideoById) {
+        state.ytPlayer.loadVideoById(ytId);
+      } else if (window.YT && window.YT.Player) {
+        state.ytPlayer = new YT.Player('ytPlayerBox', {
+          videoId: ytId,
+          events: { onStateChange: onPlayerStateChange }
+        });
+      }
+      state.heartbeatTimer = setInterval(sendHeartbeat, 25000);
+    }
+
+    function onPlayerStateChange(event) {
+      if (event.data === YT.PlayerState.PLAYING) {
+        const pos = state.ytPlayer.getCurrentTime ? state.ytPlayer.getCurrentTime() : 0;
+        if (state.lastPosSec && Math.abs(pos - state.lastPosSec) > 8) {
+          state.seekJumps += 1;
+        }
+        state.lastPosSec = pos;
+      }
+    }
+
+    async function sendHeartbeat() {
+      if (!state.profile || !state.activeVideoId || document.hidden) return;
+      const isPlaying = state.ytPlayer && state.ytPlayer.getPlayerState && state.ytPlayer.getPlayerState() === 1;
+      if (!isPlaying) return;
+
+      const pos = state.ytPlayer.getCurrentTime ? state.ytPlayer.getCurrentTime() : 0;
+      if (Math.abs(pos - state.lastPosSec) > 8) state.seekJumps += 1;
+      state.lastPosSec = pos;
+      state.watchedSessionSec += 25;
+
+      const res = await apiPost({
+        action: 'video_heartbeat',
+        video_id: state.activeVideoId,
+        watched_sec: state.watchedSessionSec,
+        max_pos_sec: Math.max(state.lastPosSec, pos),
+        seek_jumps: state.seekJumps
+      });
+      if (res.ok && res.completed) {
+        state.progress[state.activeVideoId] = { ...(state.progress[state.activeVideoId] || {}), completed: true };
+        renderVideoList();
+        showToast('Video completed and synced');
+      }
+    }
+
+    function noteStorageKey(videoId) {
+      return `hom_note_${state.profile?.email || 'anon'}_${videoId}`;
+    }
+
+    function loadLocalNote(videoId) {
+      try {
+        return JSON.parse(localStorage.getItem(noteStorageKey(videoId)) || '{}');
+      } catch (_) {
+        return {};
+      }
+    }
+
+    function saveLocalNote(videoId, payload) {
+      localStorage.setItem(noteStorageKey(videoId), JSON.stringify(payload));
+    }
+
+    function onNotesInput() {
+      if (!state.activeVideoId) return;
+      const notes = document.getElementById('personalNotes').value;
+      const current = loadLocalNote(state.activeVideoId);
+      const next = { ...current, notes };
+      saveLocalNote(state.activeVideoId, next);
+      document.getElementById('notesStatus').textContent = 'Saving...';
+
+      clearTimeout(state.notesTimer);
+      state.notesTimer = setTimeout(() => syncNoteToSheet(state.activeVideoId, next), 2500);
+    }
+
+    function toggleBookmark() {
+      if (!state.activeVideoId) return;
+      const current = loadLocalNote(state.activeVideoId);
+      const next = { ...current, bookmarked: !current.bookmarked, notes: document.getElementById('personalNotes').value };
+      saveLocalNote(state.activeVideoId, next);
+      document.getElementById('bookmarkBtn').textContent = next.bookmarked ? 'Bookmarked' : 'Bookmark';
+      syncNoteToSheet(state.activeVideoId, next);
+      renderVideoList();
+    }
+
+    async function syncNoteToSheet(videoId, payload) {
+      if (!state.profile) return;
+      const res = await apiPost({
+        action: 'save_notes',
+        video_id: videoId,
+        bookmarked: Boolean(payload.bookmarked),
+        notes: payload.notes || ''
+      });
+      document.getElementById('notesStatus').textContent = res.ok ? 'Synced to Google Sheets' : 'Saved locally';
+    }
+
+    async function loadPerformance() {
+      const ds = document.getElementById('perfDatasetSelect').value;
+      const skel = document.getElementById('perfSkeleton');
+      skel.classList.remove('hidden');
+      const res = await apiGet({ action: 'performance', idToken: state.idToken, datasetId: ds });
+      skel.classList.add('hidden');
+      if (!res.ok) {
+        showToast(res.error || 'Failed to load performance');
+        return;
+      }
+      state.perfRows = res.rows || [];
+      renderPerfTable();
+    }
+
+    function renderPerfTable() {
+      const period = document.getElementById('perfPeriodSelect').value;
+      const q = (document.getElementById('perfSearch').value || '').toLowerCase();
+      const body = document.getElementById('perfTableBody');
+
+      const rows = state.perfRows.filter(r => {
+        const matchPeriod = period === 'ALL' || String(r.period_type || '').toUpperCase() === period;
+        const matchLc = `${r.lc_id || ''} ${r.lc_name || ''}`.toLowerCase().includes(q);
+        return matchPeriod && matchLc;
+      });
+
+      body.innerHTML = rows.map(r => `
+        <tr>
+          <td>${r.lc_name || r.lc_id}</td>
+          <td>${r.period_start || ''} - ${r.period_end || ''}</td>
+          <td>${r.metric}</td>
+          <td>${r.value}</td>
+        </tr>
+      `).join('') || '<tr><td colspan="4" class="muted">No records.</td></tr>';
+    }
+
+    async function loadXps() {
+      const skel = document.getElementById('xpsSkeleton');
+      skel.classList.remove('hidden');
+      const res = await apiGet({ action: 'xps', idToken: state.idToken });
+      skel.classList.add('hidden');
+      if (!res.ok) {
+        showToast(res.error || 'Failed to load XPS');
+        return;
+      }
+      state.xpsMembers = (res.top_members || []).slice(0, 30);
+      state.xpsLc = (res.top_lcs || []).slice(0, 10);
+      switchXpsTab('members');
+    }
+
+    function switchXpsTab(tab) {
+      document.getElementById('tabXpsMembers').classList.toggle('btn-primary', tab === 'members');
+      document.getElementById('tabXpsLc').classList.toggle('btn-primary', tab === 'lc');
+      const tbl = document.getElementById('xpsTable');
+
+      if (tab === 'members') {
+        tbl.innerHTML = `
+          <thead><tr><th>Rank</th><th>Name</th><th>LC</th><th>Role</th><th>Videos</th><th>Performance</th><th>XPS</th></tr></thead>
+          <tbody>${state.xpsMembers.map((r, i) => `
+            <tr><td>${i + 1}</td><td>${r.nickname || r.name}</td><td>${r.lc_name || r.lc_id}</td><td>${r.role_title || ''}</td><td>${r.videos_completed}</td><td>${r.performance_score}</td><td><strong>${r.total_xps}</strong></td></tr>
+          `).join('')}</tbody>
+        `;
+      } else {
+        tbl.innerHTML = `
+          <thead><tr><th>Rank</th><th>LC</th><th>Videos</th><th>Performance</th><th>XPS</th></tr></thead>
+          <tbody>${state.xpsLc.map((r, i) => `
+            <tr><td>${i + 1}</td><td>${r.lc_name || r.lc_id}</td><td>${r.videos_completed}</td><td>${r.performance_score}</td><td><strong>${r.total_xps}</strong></td></tr>
+          `).join('')}</tbody>
+        `;
+      }
+    }
+
+    function fillProfileForm() {
+      document.getElementById('profEmail').value = state.profile.email || '';
+      document.getElementById('profLc').value = state.profile.lc_name || '';
+      document.getElementById('profNickname').value = state.profile.nickname || '';
+      document.getElementById('profRoleTitle').value = state.profile.role_title || '';
+    }
+
+    async function saveProfile() {
+      const res = await apiPost({
+        action: 'update_profile',
+        nickname: document.getElementById('profNickname').value.trim(),
+        role_title: document.getElementById('profRoleTitle').value.trim()
+      });
+      if (!res.ok) {
+        showToast(res.error || 'Failed to update profile');
+        return;
+      }
+      state.profile.nickname = document.getElementById('profNickname').value.trim();
+      state.profile.role_title = document.getElementById('profRoleTitle').value.trim();
+      showToast('Profile updated');
+    }
+
+    function openFeedbackModal() { document.getElementById('feedbackModal').classList.remove('hidden'); }
+    function closeFeedbackModal() { document.getElementById('feedbackModal').classList.add('hidden'); }
+
+    async function submitFeedback() {
+      const message = document.getElementById('fbMessage').value.trim();
+      if (!message) return showToast('Please enter a message');
+      const res = await apiPost({
+        action: 'submit_feedback',
+        page: state.currentView,
+        category: document.getElementById('fbCategory').value,
+        message
+      });
+      if (!res.ok) return showToast(res.error || 'Failed to send feedback');
+      document.getElementById('fbMessage').value = '';
+      closeFeedbackModal();
+      showToast('Feedback recorded');
+    }
+  </script>
+</body>
+</html>
