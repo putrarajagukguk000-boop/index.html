@@ -22,10 +22,6 @@
       --border: #E5E7EB;
       --blue: #037EF3;
       --purple: #7552CC;
-      --blue-soft: rgba(3, 126, 243, 0.1);
-      --ok: #059669;
-      --warn: #D97706;
-      --err: #DC2626;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -66,24 +62,10 @@
       object-fit: contain;
     }
 
-    .brand-title {
-      font-weight: 700;
-      font-size: 16px;
-      color: var(--text);
-      line-height: 1.1;
-    }
+    .brand-title { font-weight: 700; font-size: 16px; line-height: 1.1; }
+    .brand-sub { font-size: 11px; color: var(--muted); }
 
-    .brand-sub {
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .nav-group {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .nav-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .nav-btn, .btn {
       border: 1px solid var(--border);
@@ -94,7 +76,6 @@
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      transition: 0.15s ease;
     }
 
     .nav-btn.active, .btn-primary {
@@ -103,12 +84,7 @@
       border-color: var(--blue);
     }
 
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 28px 20px 80px;
-    }
-
+    .container { max-width: 1120px; margin: 0 auto; padding: 28px 20px 84px; }
     .hidden { display: none !important; }
 
     .card {
@@ -118,26 +94,11 @@
       padding: 24px;
     }
 
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-    }
-
-    .kpi-val {
-      font-size: 28px;
-      font-weight: 800;
-      margin-top: 6px;
-    }
-
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .kpi-val { font-size: 28px; font-weight: 800; margin-top: 6px; }
     .muted { color: var(--muted); font-size: 13px; }
 
-    .toolbar {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
-    }
+    .toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
 
     input, select, textarea {
       width: 100%;
@@ -150,21 +111,13 @@
       color: var(--text);
     }
 
-    .toolbar input, .toolbar select { width: auto; min-width: 180px; }
+    .toolbar input, .toolbar select { width: auto; min-width: 170px; }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
-
-    th, td {
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border);
-      text-align: left;
-    }
-
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
     th { color: var(--muted); font-weight: 700; }
+    th.sortable { cursor: pointer; user-select: none; }
+    th.sortable:hover { color: var(--blue); }
 
     .skeleton {
       background: linear-gradient(90deg, #E5E7EB 25%, #F3F4F6 50%, #E5E7EB 75%);
@@ -172,6 +125,7 @@
       animation: shimmer 1.2s infinite;
       border-radius: 12px;
       height: 84px;
+      margin-bottom: 12px;
     }
 
     @keyframes shimmer {
@@ -195,7 +149,7 @@
       padding: 12px 16px;
       border-radius: 12px;
       font-size: 13px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.18);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
     }
 
     .feedback-fab {
@@ -235,15 +189,8 @@
       gap: 12px;
     }
 
-    .video-grid {
-      display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: 20px;
-    }
-
-    @media (max-width: 860px) {
-      .video-grid { grid-template-columns: 1fr; }
-    }
+    .video-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 20px; }
+    @media (max-width: 860px) { .video-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -279,7 +226,7 @@
     <!-- 2. VERIFY / ONBOARDING -->
     <section id="view-verify" class="card hidden" style="max-width:540px; margin:0 auto;">
       <h2 style="margin-bottom:6px;">Verify & Onboard</h2>
-      <p class="muted" style="margin-bottom:18px;">Sign in with Google and enter your LC access code.</p>
+      <p class="muted" style="margin-bottom:18px;">Sign in with Google and select your official LC.</p>
 
       <div id="gSignInBtn" style="margin-bottom:18px;"></div>
 
@@ -288,8 +235,9 @@
         <input type="text" id="obLastName" placeholder="Last Name" required />
         <input type="text" id="obNickname" placeholder="Nickname (shown on leaderboard)" required />
 
-        <input type="text" id="obLcSearch" list="lcList" placeholder="Search & select LC (e.g. Semarang)" required />
-        <datalist id="lcList"></datalist>
+        <select id="obLcSelect" required>
+          <option value="">Select Official LC (26 LCs)</option>
+        </select>
 
         <select id="obHierarchy" onchange="syncRolePrefix()">
           <option value="LCVP">LCVP</option>
@@ -327,11 +275,11 @@
       <div class="grid-3">
         <div class="card" style="cursor:pointer;" onclick="switchView('performance')">
           <h3>LC Performance</h3>
-          <p class="muted" style="margin-top:6px;">Dynamic datasets, monthly filters, semester & full term views.</p>
+          <p class="muted" style="margin-top:6px;">Dynamic datasets, month filters, semester & full term views.</p>
         </div>
         <div class="card" style="cursor:pointer;" onclick="switchView('education')">
           <h3>Education Folder</h3>
-          <p class="muted" style="margin-top:6px;">Curated modules, 85% anti-skip watch tracking, bookmarks & notes.</p>
+          <p class="muted" style="margin-top:6px;">Curated modules, strict 85% anti-skip tracking, bookmarks & notes.</p>
         </div>
         <div class="card" style="cursor:pointer;" onclick="switchView('xps')">
           <h3>XPS Rankings</h3>
@@ -351,6 +299,17 @@
             <option value="MONTHLY">Monthly</option>
             <option value="SEMESTER">Semester</option>
             <option value="TERM">Full Term</option>
+            <option value="FEB">FEB</option>
+            <option value="MAR">MAR</option>
+            <option value="APR">APR</option>
+            <option value="MAY">MAY</option>
+            <option value="JUN">JUN</option>
+            <option value="JUL">JUL</option>
+            <option value="AUG">AUG</option>
+            <option value="SEP">SEP</option>
+            <option value="OCT">OCT</option>
+            <option value="NOV">NOV</option>
+            <option value="DEC">DEC</option>
           </select>
           <input type="text" id="perfSearch" placeholder="Filter LC..." oninput="renderPerfTable()" />
         </div>
@@ -359,10 +318,10 @@
           <table>
             <thead>
               <tr>
-                <th>LC</th>
-                <th>Period</th>
-                <th>Metric</th>
-                <th>Value</th>
+                <th class="sortable" onclick="setPerfSort('lc_name')">LC</th>
+                <th class="sortable" onclick="setPerfSort('period_start')">Period</th>
+                <th class="sortable" onclick="setPerfSort('metric')">Metric</th>
+                <th class="sortable" onclick="setPerfSort('value')">Value</th>
               </tr>
             </thead>
             <tbody id="perfTableBody"></tbody>
@@ -389,7 +348,7 @@
           <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:14px;">
             <div>
               <h3 id="activeVideoTitle">Select a video</h3>
-              <p class="muted" id="activeVideoMeta">Watch at least 85% to complete.</p>
+              <p class="muted" id="activeVideoMeta">Watch at least 85% verified segments to complete.</p>
             </div>
             <button class="btn" id="bookmarkBtn" onclick="toggleBookmark()">Bookmark</button>
           </div>
@@ -407,7 +366,7 @@
           </div>
         </div>
 
-        <div class="card" id="videoListCard">
+        <div class="card">
           <h3 style="margin-bottom:12px;">Curriculum</h3>
           <div id="videoSkeleton" class="skeleton hidden"></div>
           <div id="videoList" style="display:flex; flex-direction:column; gap:10px;"></div>
@@ -470,6 +429,35 @@
       GOOGLE_CLIENT_ID: 'PASTE_YOUR_GOOGLE_OAUTH_CLIENT_ID_HERE'
     };
 
+    const OFFICIAL_LCS = [
+      { lc_id: 'BDG', lc_name: 'AIESEC in Bandung' },
+      { lc_id: 'BINUS', lc_name: 'AIESEC in Binus' },
+      { lc_id: 'IPB', lc_name: 'AIESEC in IPB' },
+      { lc_id: 'PM', lc_name: 'AIESEC in PM' },
+      { lc_id: 'PU', lc_name: 'AIESEC in PU' },
+      { lc_id: 'SMG', lc_name: 'AIESEC in Semarang' },
+      { lc_id: 'SBY', lc_name: 'AIESEC in Surabaya' },
+      { lc_id: 'UB', lc_name: 'AIESEC in UB' },
+      { lc_id: 'UGM', lc_name: 'AIESEC in UGM' },
+      { lc_id: 'UI', lc_name: 'AIESEC in UI' },
+      { lc_id: 'UINJKT', lc_name: 'AIESEC in UIN JKT' },
+      { lc_id: 'UKSW', lc_name: 'AIESEC in UKSW' },
+      { lc_id: 'UMM', lc_name: 'AIESEC in UMM' },
+      { lc_id: 'UNAND', lc_name: 'AIESEC in UNAND' },
+      { lc_id: 'UNEJ', lc_name: 'AIESEC in UNEJ' },
+      { lc_id: 'UNHAS', lc_name: 'AIESEC in UNHAS' },
+      { lc_id: 'UNILA', lc_name: 'AIESEC in UNILA' },
+      { lc_id: 'UNJ', lc_name: 'AIESEC in UNJ' },
+      { lc_id: 'UNPAD', lc_name: 'AIESEC in UNPAD' },
+      { lc_id: 'UNS', lc_name: 'AIESEC in UNS' },
+      { lc_id: 'UNSOED', lc_name: 'AIESEC in UNSOED' },
+      { lc_id: 'UNSRI', lc_name: 'AIESEC in UNSRI' },
+      { lc_id: 'UNTAN', lc_name: 'AIESEC in UNTAN' },
+      { lc_id: 'UPNVJ', lc_name: 'AIESEC in UPNVJ' },
+      { lc_id: 'UPNVY', lc_name: 'AIESEC in UPNVY' },
+      { lc_id: 'USU', lc_name: 'AIESEC in USU' }
+    ];
+
     const state = {
       idToken: '',
       profile: null,
@@ -479,16 +467,27 @@
       activeVideoId: null,
       perfDatasets: [],
       perfRows: [],
+      perfSortKey: 'value',
+      perfSortAsc: false,
       xpsMembers: [],
       xpsLc: [],
       currentView: 'welcome',
       notesTimer: null,
       ytPlayer: null,
       heartbeatTimer: null,
-      watchedSessionSec: 0,
-      lastPosSec: 0,
+      trackerTimer: null,
+      watchedIntervals: [],
+      safeMaxPos: 0,
+      lastTickPos: 0,
       seekJumps: 0
     };
+
+    function populateLcSelect(options) {
+      const list = Array.isArray(options) && options.length ? options : OFFICIAL_LCS;
+      const sel = document.getElementById('obLcSelect');
+      sel.innerHTML = '<option value="">Select Official LC (26 LCs)</option>' +
+        list.map(o => `<option value="${o.lc_id}">${o.lc_name}</option>`).join('');
+    }
 
     function showToast(msg) {
       const wrap = document.getElementById('toastWrap');
@@ -500,11 +499,7 @@
     }
 
     function goHome() {
-      if (!state.profile) {
-        switchView('welcome');
-        return;
-      }
-      switchView('home');
+      switchView(state.profile ? 'home' : 'welcome');
     }
 
     function switchView(view) {
@@ -544,6 +539,7 @@
     }
 
     window.onload = function () {
+      populateLcSelect(OFFICIAL_LCS);
       if (window.google && CONFIG.GOOGLE_CLIENT_ID.includes('.apps.googleusercontent.com')) {
         google.accounts.id.initialize({
           client_id: CONFIG.GOOGLE_CLIENT_ID,
@@ -564,7 +560,7 @@
         showToast(data.error || 'Verification failed');
         return;
       }
-      populateLcDatalist(data.lc_options || []);
+      populateLcSelect(data.lc_options || OFFICIAL_LCS);
       if (data.needs_onboarding) {
         switchView('verify');
         showToast('Please complete LC onboarding');
@@ -575,14 +571,9 @@
       showToast('Welcome back, ' + (state.profile.nickname || 'Member'));
     }
 
-    function populateLcDatalist(options) {
-      const dl = document.getElementById('lcList');
-      dl.innerHTML = options.map(o => `<option value="${o.lc_id} - ${o.lc_name}"></option>`).join('');
-    }
-
     function hydrateApp(data) {
       state.profile = data.profile;
-      state.videos = (data.videos || []).filter(v => String(v.status).toLowerCase() === 'published');
+      state.videos = (data.videos || []).filter(v => String(v.status || '').toLowerCase() === 'published');
       state.progress = data.progress || {};
       state.notes = data.notes || {};
       state.perfDatasets = data.perf_datasets || [];
@@ -608,24 +599,30 @@
 
     document.getElementById('onboardingForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const rawLc = document.getElementById('obLcSearch').value.trim();
-      const [lcId, ...rest] = rawLc.split(' - ');
-      const payload = {
+      const lcId = document.getElementById('obLcSelect').value;
+      const lcObj = OFFICIAL_LCS.find(x => x.lc_id === lcId);
+      if (!lcObj) {
+        showToast('Please pick a valid LC from the list.');
+        return;
+      }
+
+      const res = await apiPost({
         action: 'register_member',
         first_name: document.getElementById('obFirstName').value.trim(),
         last_name: document.getElementById('obLastName').value.trim(),
         nickname: document.getElementById('obNickname').value.trim(),
-        lc_id: (lcId || '').trim(),
-        lc_name: rest.join(' - ').trim(),
+        lc_id: lcObj.lc_id,
+        lc_name: lcObj.lc_name,
         role_hierarchy: document.getElementById('obHierarchy').value,
         role_title: document.getElementById('obRoleTitle').value.trim(),
         lc_code: document.getElementById('obLcCode').value.trim()
-      };
-      const res = await apiPost(payload);
+      });
+
       if (!res.ok) {
-        showToast(res.error || 'Invalid LC access code');
+        showToast(res.error || 'Verification failed.');
         return;
       }
+
       showToast('Verified! Loading HouseofMaestro...');
       const boot = await apiGet({ action: 'bootstrap', idToken: state.idToken });
       if (boot.ok) {
@@ -664,8 +661,9 @@
       const video = state.videos.find(v => String(v.video_id) === String(videoId));
       if (!video) return;
       state.activeVideoId = video.video_id;
-      state.watchedSessionSec = Number(state.progress[video.video_id]?.watched_sec || 0);
-      state.lastPosSec = 0;
+      state.watchedIntervals = [];
+      state.safeMaxPos = Number(state.progress[video.video_id]?.max_pos_sec || 0);
+      state.lastTickPos = 0;
       state.seekJumps = 0;
 
       document.getElementById('activeVideoTitle').textContent = video.title;
@@ -694,48 +692,96 @@
 
     function mountYoutubePlayer(ytId) {
       clearInterval(state.heartbeatTimer);
+      clearInterval(state.trackerTimer);
+
       if (state.ytPlayer && state.ytPlayer.loadVideoById) {
         state.ytPlayer.loadVideoById(ytId);
       } else if (window.YT && window.YT.Player) {
         state.ytPlayer = new YT.Player('ytPlayerBox', {
           videoId: ytId,
+          playerVars: { rel: 0, modestbranding: 1 },
           events: { onStateChange: onPlayerStateChange }
         });
       }
+
+      state.trackerTimer = setInterval(trackVideoIntervals, 1500);
       state.heartbeatTimer = setInterval(sendHeartbeat, 25000);
+    }
+
+    function mergeInterval(start, end) {
+      if (end <= start) return;
+      state.watchedIntervals.push([start, end]);
+      state.watchedIntervals.sort((a, b) => a[0] - b[0]);
+      const merged = [state.watchedIntervals[0]];
+      for (let i = 1; i < state.watchedIntervals.length; i++) {
+        const last = merged[merged.length - 1];
+        const curr = state.watchedIntervals[i];
+        if (curr[0] <= last[1] + 1) {
+          last[1] = Math.max(last[1], curr[1]);
+        } else {
+          merged.push(curr);
+        }
+      }
+      state.watchedIntervals = merged;
+    }
+
+    function getMergedWatchedSec() {
+      return state.watchedIntervals.reduce((acc, seg) => acc + Math.max(0, seg[1] - seg[0]), 0);
+    }
+
+    function trackVideoIntervals() {
+      if (!state.ytPlayer || !state.ytPlayer.getPlayerState || document.hidden) return;
+      if (state.ytPlayer.getPlayerState() !== 1) return;
+
+      const pos = Number(state.ytPlayer.getCurrentTime() || 0);
+      const rate = Number(state.ytPlayer.getPlaybackRate ? state.ytPlayer.getPlaybackRate() : 1) || 1;
+      const delta = pos - state.lastTickPos;
+
+      if (delta > 3.5 * rate + 2.5 && pos > state.safeMaxPos + 3) {
+        state.seekJumps += 1;
+        state.ytPlayer.seekTo(state.safeMaxPos, true);
+        showToast('Skipping ahead is restricted until watched.');
+        state.lastTickPos = state.safeMaxPos;
+        return;
+      }
+
+      if (delta > 0 && delta <= 4.5 * rate) {
+        mergeInterval(state.lastTickPos, pos);
+        state.safeMaxPos = Math.max(state.safeMaxPos, pos);
+      }
+      state.lastTickPos = pos;
     }
 
     function onPlayerStateChange(event) {
       if (event.data === YT.PlayerState.PLAYING) {
-        const pos = state.ytPlayer.getCurrentTime ? state.ytPlayer.getCurrentTime() : 0;
-        if (state.lastPosSec && Math.abs(pos - state.lastPosSec) > 8) {
-          state.seekJumps += 1;
-        }
-        state.lastPosSec = pos;
+        state.lastTickPos = Number(state.ytPlayer.getCurrentTime ? state.ytPlayer.getCurrentTime() : 0);
       }
     }
 
     async function sendHeartbeat() {
       if (!state.profile || !state.activeVideoId || document.hidden) return;
-      const isPlaying = state.ytPlayer && state.ytPlayer.getPlayerState && state.ytPlayer.getPlayerState() === 1;
-      if (!isPlaying) return;
-
-      const pos = state.ytPlayer.getCurrentTime ? state.ytPlayer.getCurrentTime() : 0;
-      if (Math.abs(pos - state.lastPosSec) > 8) state.seekJumps += 1;
-      state.lastPosSec = pos;
-      state.watchedSessionSec += 25;
+      const prevWatched = Number(state.progress[state.activeVideoId]?.watched_sec || 0);
+      const sessionWatched = getMergedWatchedSec();
+      const totalWatched = Math.max(prevWatched, sessionWatched);
 
       const res = await apiPost({
         action: 'video_heartbeat',
         video_id: state.activeVideoId,
-        watched_sec: state.watchedSessionSec,
-        max_pos_sec: Math.max(state.lastPosSec, pos),
+        watched_sec: totalWatched,
+        max_pos_sec: state.safeMaxPos,
         seek_jumps: state.seekJumps
       });
-      if (res.ok && res.completed) {
-        state.progress[state.activeVideoId] = { ...(state.progress[state.activeVideoId] || {}), completed: true };
-        renderVideoList();
-        showToast('Video completed and synced');
+
+      if (res.ok) {
+        state.progress[state.activeVideoId] = {
+          ...(state.progress[state.activeVideoId] || {}),
+          watched_sec: res.watched_sec,
+          completed: Boolean(res.completed)
+        };
+        if (res.completed) {
+          renderVideoList();
+          showToast('Video completed and verified.');
+        }
       }
     }
 
@@ -744,11 +790,8 @@
     }
 
     function loadLocalNote(videoId) {
-      try {
-        return JSON.parse(localStorage.getItem(noteStorageKey(videoId)) || '{}');
-      } catch (_) {
-        return {};
-      }
+      try { return JSON.parse(localStorage.getItem(noteStorageKey(videoId)) || '{}'); }
+      catch (_) { return {}; }
     }
 
     function saveLocalNote(videoId, payload) {
@@ -802,16 +845,43 @@
       renderPerfTable();
     }
 
+    function setPerfSort(key) {
+      if (state.perfSortKey === key) {
+        state.perfSortAsc = !state.perfSortAsc;
+      } else {
+        state.perfSortKey = key;
+        state.perfSortAsc = key !== 'value';
+      }
+      renderPerfTable();
+    }
+
     function renderPerfTable() {
       const period = document.getElementById('perfPeriodSelect').value;
       const q = (document.getElementById('perfSearch').value || '').toLowerCase();
       const body = document.getElementById('perfTableBody');
+      const months = ['FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
 
-      const rows = state.perfRows.filter(r => {
-        const matchPeriod = period === 'ALL' || String(r.period_type || '').toUpperCase() === period;
-        const matchLc = `${r.lc_id || ''} ${r.lc_name || ''}`.toLowerCase().includes(q);
-        return matchPeriod && matchLc;
-      });
+      const rows = state.perfRows
+        .filter(r => {
+          const pType = String(r.period_type || '').toUpperCase();
+          const mCode = String(r.month_code || '').toUpperCase();
+          let matchPeriod = true;
+          if (period === 'ALL') matchPeriod = true;
+          else if (months.includes(period)) matchPeriod = mCode === period;
+          else matchPeriod = pType === period;
+
+          const matchLc = `${r.lc_id || ''} ${r.lc_name || ''}`.toLowerCase().includes(q);
+          return matchPeriod && matchLc;
+        })
+        .sort((a, b) => {
+          const k = state.perfSortKey;
+          const va = a[k];
+          const vb = b[k];
+          if (k === 'value') return state.perfSortAsc ? Number(va) - Number(vb) : Number(vb) - Number(va);
+          return state.perfSortAsc
+            ? String(va || '').localeCompare(String(vb || ''))
+            : String(vb || '').localeCompare(String(va || ''));
+        });
 
       body.innerHTML = rows.map(r => `
         <tr>
