@@ -654,62 +654,65 @@ function openVideo(id) {
   const ytId = extractYouTubeId(v.youtube_id);
   state.currentVideoId = String(v.id);
 
-  const iframe = document.getElementById('yt-iframe');
-  iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
-  iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-  iframe.src = `https://www.youtube.com/embed/${encodeURIComponent(ytId)}?rel=0&modestbranding=1`;
-
   document.getElementById('player-module').textContent = v.module;
   document.getElementById('player-title').textContent = v.title;
   document.getElementById('player-duration').textContent = `Duration: ${v.duration}`;
   document.getElementById('player-desc').textContent = v.description || '';
   syncVideoBtn();
-  navigate('player');
-    }
-    function syncVideoBtn() {
-      const done = state.completedVideoIds.has(state.currentVideoId);
-      const b = document.getElementById('toggle-video-btn');
-      b.textContent = done ? '✓ Watched' : 'Mark as Watched';
-      b.className = done ? 'btn btn-purple' : 'btn btn-primary';
-    }
-    async function toggleVideoWatched() {
-      const res = await apiCall({ action: 'toggle_video_progress', pin: state.pin, video_id: state.currentVideoId });
-      if (res.ok) {
-        if (res.completed) state.completedVideoIds.add(state.currentVideoId);
-        else state.completedVideoIds.delete(state.currentVideoId);
-        syncVideoBtn(); updateStats();
-      }
-    }
 
-    function openArticle(id) {
-      const a = state.articles.find(x => String(x.id) === String(id));
-      if (!a) return;
-      state.currentArticleId = String(a.id);
-      document.getElementById('art-module').textContent = a.module;
-      document.getElementById('art-title').textContent = a.title;
-      document.getElementById('art-time').textContent = `${a.read_time || '5 min'} read`;
-      document.getElementById('art-body').textContent = a.body || '';
-      const docWrap = document.getElementById('art-doc-wrap');
-      if (a.doc_url) {
-        docWrap.classList.remove('hidden');
-        document.getElementById('art-doc-iframe').src = a.doc_url.replace('/edit', '/preview');
-      } else docWrap.classList.add('hidden');
-      syncArtBtn(); navigate('article');
-    }
-    function syncArtBtn() {
-      const done = state.completedArticleIds.has(state.currentArticleId);
-      const b = document.getElementById('toggle-art-btn');
-      b.textContent = done ? '✓ Read' : 'Mark as Read';
-      b.className = done ? 'btn btn-primary' : 'btn btn-purple';
-    }
-    async function toggleArticleRead() {
-      const res = await apiCall({ action: 'toggle_article_progress', pin: state.pin, article_id: state.currentArticleId });
-      if (res.ok) {
-        if (res.completed) state.completedArticleIds.add(state.currentArticleId);
-        else state.completedArticleIds.delete(state.currentArticleId);
-        syncArtBtn(); updateStats();
-      }
-    }
+  navigate('player');
+
+  const iframe = document.getElementById('yt-iframe');
+  iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+  iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+  iframe.src = ytId
+    ? `https://www.youtube.com/embed/${encodeURIComponent(ytId)}?rel=0&modestbranding=1`
+    : '';
+}
+function syncVideoBtn() {
+  const done = state.completedVideoIds.has(state.currentVideoId);
+  const b = document.getElementById('toggle-video-btn');
+  b.textContent = done ? '✓ Watched' : 'Mark as Watched';
+  b.className = done ? 'btn btn-purple' : 'btn btn-primary';
+}
+async function toggleVideoWatched() {
+  const res = await apiCall({ action: 'toggle_video_progress', pin: state.pin, video_id: state.currentVideoId });
+  if (res.ok) {
+    if (res.completed) state.completedVideoIds.add(state.currentVideoId);
+    else state.completedVideoIds.delete(state.currentVideoId);
+    syncVideoBtn(); updateStats();
+  }
+}
+
+function openArticle(id) {
+  const a = state.articles.find(x => String(x.id) === String(id));
+  if (!a) return;
+  state.currentArticleId = String(a.id);
+  document.getElementById('art-module').textContent = a.module;
+  document.getElementById('art-title').textContent = a.title;
+  document.getElementById('art-time').textContent = `${a.read_time || '5 min'} read`;
+  document.getElementById('art-body').textContent = a.body || '';
+  const docWrap = document.getElementById('art-doc-wrap');
+  if (a.doc_url) {
+    docWrap.classList.remove('hidden');
+    document.getElementById('art-doc-iframe').src = a.doc_url.replace('/edit', '/preview');
+  } else docWrap.classList.add('hidden');
+  syncArtBtn(); navigate('article');
+}
+function syncArtBtn() {
+  const done = state.completedArticleIds.has(state.currentArticleId);
+  const b = document.getElementById('toggle-art-btn');
+  b.textContent = done ? '✓ Read' : 'Mark as Read';
+  b.className = done ? 'btn btn-primary' : 'btn btn-purple';
+}
+async function toggleArticleRead() {
+  const res = await apiCall({ action: 'toggle_article_progress', pin: state.pin, article_id: state.currentArticleId });
+  if (res.ok) {
+    if (res.completed) state.completedArticleIds.add(state.currentArticleId);
+    else state.completedArticleIds.delete(state.currentArticleId);
+    syncArtBtn(); updateStats();
+  }
+}
 
     // --- QUIZ ZONE ---
     function renderQuizList() {
