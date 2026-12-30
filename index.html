@@ -59,6 +59,28 @@
       transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }
 
+    /* Logos */
+    .logo-vert {
+      height: 76px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto 14px;
+      filter: drop-shadow(0 6px 14px rgba(3, 126, 243, 0.14));
+    }
+    .logo-nav {
+      height: 30px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
     /* Buttons */
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -190,6 +212,7 @@
   <!-- VIEW 1: WELCOME -->
   <section id="view-welcome" class="gate-wrap">
     <div class="card gate-card">
+      <img class="logo-vert" src="https://drive.google.com/thumbnail?id=1SxnJX7C-roqfnzfg732rWkw95I0GaUrY&sz=w1000" alt="AIESEC" />
       <div class="brand-pill">houseofZaret • BnM LMS</div>
       <h1 style="font-size: 30px; margin-bottom: 10px;">Grow in Brand & Marketing</h1>
       <p style="color: var(--muted); line-height: 1.65; margin-bottom: 28px;">
@@ -202,6 +225,7 @@
   <!-- VIEW 2: PIN GATE -->
   <section id="view-pin" class="gate-wrap hidden">
     <div class="card gate-card">
+      <img class="logo-vert" src="https://drive.google.com/thumbnail?id=1SxnJX7C-roqfnzfg732rWkw95I0GaUrY&sz=w1000" alt="AIESEC" />
       <div class="brand-pill">Akses Khusus Anggota</div>
       <h2 style="font-size: 22px; margin-bottom: 6px;">Masukkan PIN Unik</h2>
       <p style="color: var(--muted); font-size: 14px;">Sesi akan tersimpan aman di browser ini.</p>
@@ -216,7 +240,10 @@
   <div id="app-shell" class="hidden">
     <header class="topbar">
       <div style="display:flex; align-items:center; gap:20px; flex-wrap:wrap;">
-        <div class="logo" onclick="navigate('dashboard')">houseof<span>Zaret</span></div>
+        <div class="logo-wrap" onclick="navigate('dashboard')">
+          <img class="logo-nav" src="https://drive.google.com/thumbnail?id=1SxnJX7C-roqfnzfg732rWkw95I0GaUrY&sz=w1000" alt="AIESEC" />
+          <div class="logo">houseof<span>Zaret</span></div>
+        </div>
         <nav class="nav-tabs">
           <button class="nav-tab active" data-nav="dashboard" onclick="navigate('dashboard')">Dashboard</button>
           <button class="nav-tab" data-nav="quizzes" onclick="navigate('quizzes')">Quiz Zone</button>
@@ -586,7 +613,7 @@
       const selected = state.quizAnswers[item.question_id] || '';
       const slot = document.getElementById('quiz-card-slot');
       slot.className = 'card quiz-q-card';
-      void slot.offsetWidth; // trigger re-animation
+      void slot.offsetWidth;
       slot.innerHTML = `
         <div style="font-size:12px; color:var(--purple); font-weight:700; margin-bottom:6px;">${q.quiz_title}</div>
         <h3 style="font-size:20px; line-height:1.45; margin-bottom:20px;">${item.question}</h3>
