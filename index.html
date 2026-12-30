@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>houseofZaret — Brand & Marketing LMS</title>
+  <title>houseofZaret — Brand & Marketing Local Learning Education Platform</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lato:wght@700;900&display=swap" rel="stylesheet" />
   <style>
@@ -216,7 +216,7 @@
       <div class="brand-pill">houseofZaret • BnM LMS</div>
       <h1 style="font-size: 30px; margin-bottom: 10px;">Grow in Brand & Marketing</h1>
       <p style="color: var(--muted); line-height: 1.65; margin-bottom: 28px;">
-        Ruang belajar eksklusif untuk video materi, artikel pengetahuan, dan kuis interaktif tim BnM.
+        This is your Creative Hub. to learn from the past, and grow for the Future. Chin up Future Marketers!
       </p>
       <button class="btn btn-primary" style="width: 100%;" onclick="showView('pin')">Mulai Masuk →</button>
     </div>
@@ -226,9 +226,9 @@
   <section id="view-pin" class="gate-wrap hidden">
     <div class="card gate-card">
       <img class="logo-vert" src="https://drive.google.com/thumbnail?id=1SxnJX7C-roqfnzfg732rWkw95I0GaUrY&sz=w1000" alt="AIESEC" />
-      <div class="brand-pill">Akses Khusus Anggota</div>
-      <h2 style="font-size: 22px; margin-bottom: 6px;">Masukkan PIN Unik</h2>
-      <p style="color: var(--muted); font-size: 14px;">Sesi akan tersimpan aman di browser ini.</p>
+      <div class="brand-pill">Access only for BnM Members</div>
+      <h2 style="font-size: 22px; margin-bottom: 6px;">Input your unique PIN</h2>
+      <p style="color: var(--muted); font-size: 14px;">Your activity will be stored in this website.</p>
       <input id="pin-input" class="pin-input" type="password" inputmode="numeric" maxlength="8" placeholder="••••••" />
       <div id="pin-error" class="error-text"></div>
       <button id="pin-submit" class="btn btn-primary" style="width: 100%;" onclick="loginWithPin()">Masuk Dashboard</button>
@@ -265,35 +265,35 @@
           <p id="dash-role" style="opacity: 0.9; font-size: 14px;">This is how we Grow in Brand and Marketing.</p>
         </div>
         <div class="card col-span-4">
-          <div style="font-size: 13px; color: var(--muted);">Video Selesai</div>
+          <div style="font-size: 13px; color: var(--muted);">Video is finished</div>
           <div id="stat-video" style="font-size: 26px; font-weight: 900; color: var(--blue); margin-top: 4px;">0 / 0</div>
           <div class="progress-track"><div id="bar-video" class="progress-fill" style="width:0%"></div></div>
         </div>
         <div class="card col-span-4">
-          <div style="font-size: 13px; color: var(--muted);">Artikel Dibaca</div>
+          <div style="font-size: 13px; color: var(--muted);">Done Read</div>
           <div id="stat-article" style="font-size: 26px; font-weight: 900; color: var(--purple); margin-top: 4px;">0 / 0</div>
           <div class="progress-track"><div id="bar-article" class="progress-fill" style="width:0%"></div></div>
         </div>
         <div class="card col-span-4">
-          <div style="font-size: 13px; color: var(--muted);">Quiz Lulus (≥80%)</div>
+          <div style="font-size: 13px; color: var(--muted);">Absolute Winner! You Passed.</div>
           <div id="stat-quiz" style="font-size: 26px; font-weight: 900; color: var(--green); margin-top: 4px;">0 / 0</div>
           <div class="progress-track"><div id="bar-quiz" class="progress-fill" style="width:0%"></div></div>
         </div>
       </div>
 
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom: 8px;">
-        <h3>Video Materi</h3>
+        <h3>Video Education</h3>
         <input id="search-input" class="search-input" style="max-width:300px" placeholder="Cari video atau artikel..." oninput="renderDashboard()" />
       </div>
       <div id="video-grid" class="item-grid"></div>
 
-      <h3 style="margin-top: 36px;">Artikel & Bacaan</h3>
+      <h3 style="margin-top: 36px;">Article & Things to Read</h3>
       <div id="article-grid" class="item-grid"></div>
     </main>
 
     <!-- VIDEO PLAYER -->
     <main id="view-player" class="container hidden page-enter">
-      <button class="btn btn-secondary btn-sm" style="margin-bottom:14px" onclick="navigate('dashboard')">← Kembali</button>
+      <button class="btn btn-secondary btn-sm" style="margin-bottom:14px" onclick="navigate('dashboard')">← Back</button>
       <div class="card">
         <div class="media-frame"><iframe id="yt-iframe" allowfullscreen></iframe></div>
         <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
@@ -302,7 +302,7 @@
             <h2 id="player-title" style="margin-top:8px"></h2>
             <p id="player-duration" style="font-size:13px; color:var(--muted); margin-top:4px"></p>
           </div>
-          <button id="toggle-video-btn" class="btn btn-primary" onclick="toggleVideoWatched()">Tandai Sudah Ditonton</button>
+          <button id="toggle-video-btn" class="btn btn-primary" onclick="toggleVideoWatched()">Marked Watched</button>
         </div>
         <hr style="border:none; border-top:1px solid var(--border); margin:16px 0" />
         <p id="player-desc" class="article-body"></p>
@@ -311,7 +311,7 @@
 
     <!-- ARTICLE READER -->
     <main id="view-article" class="container hidden page-enter">
-      <button class="btn btn-secondary btn-sm" style="margin-bottom:14px" onclick="navigate('dashboard')">← Kembali</button>
+      <button class="btn btn-secondary btn-sm" style="margin-bottom:14px" onclick="navigate('dashboard')">← Back</button>
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
           <div>
@@ -319,7 +319,7 @@
             <h2 id="art-title" style="margin-top:8px"></h2>
             <p id="art-time" style="font-size:13px; color:var(--muted); margin-top:4px"></p>
           </div>
-          <button id="toggle-art-btn" class="btn btn-purple" onclick="toggleArticleRead()">Tandai Sudah Dibaca</button>
+          <button id="toggle-art-btn" class="btn btn-purple" onclick="toggleArticleRead()">Marked Read</button>
         </div>
         <div id="art-doc-wrap" class="media-frame hidden"><iframe id="art-doc-iframe"></iframe></div>
         <div id="art-body" class="article-body"></div>
@@ -330,7 +330,7 @@
     <main id="view-quizzes" class="container hidden page-enter">
       <div class="card hero-card" style="margin-bottom:20px;">
         <h2 style="font-size:24px;">Quiz Zone ✨</h2>
-        <p style="opacity:0.9; font-size:14px; margin-top:4px;">Pilih quiz di bawah ini. Minimal skor <b>80%</b> untuk dinyatakan lulus!</p>
+        <p style="opacity:0.9; font-size:14px; margin-top:4px;">Choose quiz below. Minumum score <b>80%</b> to be determine passed!</p>
       </div>
       <div id="quiz-grid" class="item-grid"></div>
     </main>
@@ -339,7 +339,7 @@
     <main id="view-quiz-runner" class="container hidden page-enter">
       <div class="quiz-stage">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-          <button class="btn btn-secondary btn-sm" onclick="navigate('quizzes')">← Daftar Quiz</button>
+          <button class="btn btn-secondary btn-sm" onclick="navigate('quizzes')">← List of Quiz</button>
           <span id="quiz-progress-text" style="font-size:13px; font-weight:700; color:var(--muted);">1 / 5</span>
         </div>
         <div class="progress-track" style="margin-bottom:18px;"><div id="quiz-progress-bar" class="progress-fill" style="width:0%"></div></div>
