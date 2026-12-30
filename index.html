@@ -1,972 +1,733 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HouseofMaestro - Marketing AIESEC in Indonesia</title>
-
-  <!-- Favicon (AIESEC Human) -->
-  <link rel="icon" type="image/png" sizes="64x64" href="./assets/aiesec-human.png" />
-
+  <title>houseofZaret — Brand & Marketing LMS</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lato:wght@400;700;900&display=swap" rel="stylesheet" />
-  <script src="https://accounts.google.com/gsi/client" async defer></script>
-  <script src="https://www.youtube.com/iframe_api"></script>
-
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lato:wght@700;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #F4F6F9;
-      --surface: #FFFFFF;
-      --text: #111827;
-      --muted: #6B7280;
-      --border: #E5E7EB;
+      --bg: #F3F5FA;
+      --surface: rgba(255, 255, 255, 0.78);
+      --surface-solid: #FFFFFF;
+      --text: #0F172A;
+      --muted: #64748B;
+      --border: rgba(15, 23, 42, 0.08);
       --blue: #037EF3;
       --purple: #7552CC;
+      --green: #10B981;
+      --red: #EF4444;
+      --blue-soft: rgba(3, 126, 243, 0.1);
+      --purple-soft: rgba(117, 82, 204, 0.12);
+      --shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+      --blur: blur(14px);
     }
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
+    [data-theme="dark"] {
+      --bg: #0B1020;
+      --surface: rgba(19, 27, 46, 0.75);
+      --surface-solid: #131B2E;
+      --text: #F1F5F9;
+      --muted: #94A3B8;
+      --border: rgba(255, 255, 255, 0.09);
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Inter', 'Lato', sans-serif;
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 10% 10%, rgba(3, 126, 243, 0.14), transparent 36%),
+        radial-gradient(circle at 90% 15%, rgba(117, 82, 204, 0.14), transparent 38%),
+        var(--bg);
       color: var(--text);
       min-height: 100vh;
+      transition: background 0.3s, color 0.3s;
     }
-
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .brand-btn {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: none;
-      border: none;
-      cursor: pointer;
-      text-align: left;
-    }
-
-    .brand-logo {
-      height: 36px;
-      width: auto;
-      object-fit: contain;
-    }
-
-    .brand-title { font-weight: 700; font-size: 16px; line-height: 1.1; }
-    .brand-sub { font-size: 11px; color: var(--muted); }
-
-    .nav-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-
-    .nav-btn, .btn {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      padding: 8px 14px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .nav-btn.active, .btn-primary {
-      background: var(--blue);
-      color: #FFFFFF;
-      border-color: var(--blue);
-    }
-
-    .container { max-width: 1120px; margin: 0 auto; padding: 28px 20px 84px; }
+    h1, h2, h3, h4 { font-family: 'Lato', 'Inter', sans-serif; }
     .hidden { display: none !important; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 24px 16px 60px; }
 
+    /* Glass Card */
     .card {
       background: var(--surface);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 20px;
       padding: 24px;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }
 
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-    .kpi-val { font-size: 28px; font-weight: 800; margin-top: 6px; }
-    .muted { color: var(--muted); font-size: 13px; }
-
-    .toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
-
-    input, select, textarea {
-      width: 100%;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 14px;
-      font-family: inherit;
-      background: var(--surface);
-      color: var(--text);
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 18px; border-radius: 12px; border: none;
+      font-weight: 600; font-size: 14px; cursor: pointer;
+      transition: transform 0.18s ease, filter 0.2s ease, background 0.2s ease;
     }
+    .btn:active { transform: scale(0.96); }
+    .btn-primary { background: linear-gradient(135deg, var(--blue), #1D92FF); color: #fff; }
+    .btn-purple { background: linear-gradient(135deg, var(--purple), #9068E8); color: #fff; }
+    .btn-secondary { background: var(--surface-solid); color: var(--text); border: 1px solid var(--border); }
+    .btn-ghost { background: transparent; color: var(--muted); }
+    .btn-ghost:hover { color: var(--text); background: var(--blue-soft); }
+    .btn-sm { padding: 8px 12px; font-size: 12px; border-radius: 10px; }
 
-    .toolbar input, .toolbar select { width: auto; min-width: 170px; }
-
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
-    th { color: var(--muted); font-weight: 700; }
-    th.sortable { cursor: pointer; user-select: none; }
-    th.sortable:hover { color: var(--blue); }
-
-    .skeleton {
-      background: linear-gradient(90deg, #E5E7EB 25%, #F3F4F6 50%, #E5E7EB 75%);
-      background-size: 200% 100%;
-      animation: shimmer 1.2s infinite;
-      border-radius: 12px;
-      height: 84px;
-      margin-bottom: 12px;
+    /* Gate Views */
+    .gate-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .gate-card { max-width: 440px; width: 100%; text-align: center; padding: 40px 28px; animation: fadeUp 0.45s ease; }
+    .brand-pill {
+      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      background: var(--blue-soft); color: var(--blue);
+      font-size: 12px; font-weight: 700; margin-bottom: 16px;
     }
-
-    @keyframes shimmer {
-      0% { background-position: 200% 0; }
-      100% { background-position: -200% 0; }
+    .pin-input {
+      width: 100%; padding: 14px; font-size: 24px; letter-spacing: 10px;
+      text-align: center; border-radius: 14px; border: 1px solid var(--border);
+      background: var(--surface-solid); color: var(--text);
+      margin: 18px 0 12px; outline: none;
     }
+    .pin-input:focus { border-color: var(--blue); box-shadow: 0 0 0 4px var(--blue-soft); }
+    .error-text { color: var(--red); font-size: 13px; margin-bottom: 12px; min-height: 18px; }
 
-    .toast-wrap {
-      position: fixed;
-      right: 20px;
-      bottom: 20px;
-      z-index: 90;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+    /* Topbar & Nav */
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      padding: 14px 24px; background: var(--surface); backdrop-filter: var(--blur);
+      border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 30;
     }
-
-    .toast {
-      background: #111827;
-      color: #FFFFFF;
-      padding: 12px 16px;
-      border-radius: 12px;
-      font-size: 13px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+    .logo { font-weight: 900; font-size: 20px; cursor: pointer; }
+    .logo span { color: var(--blue); }
+    .nav-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-tab {
+      padding: 8px 14px; border-radius: 10px; border: none; background: transparent;
+      color: var(--muted); font-weight: 600; font-size: 13px; cursor: pointer; transition: 0.2s;
     }
+    .nav-tab.active { background: var(--blue-soft); color: var(--blue); }
 
-    .feedback-fab {
-      position: fixed;
-      left: 20px;
-      bottom: 20px;
-      z-index: 70;
-      background: var(--purple);
-      color: #FFFFFF;
-      border: none;
-      border-radius: 999px;
-      padding: 11px 16px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
+    /* Bento Grid */
+    .bento { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; margin-bottom: 24px; }
+    .col-span-12 { grid-column: span 12; }
+    .col-span-6 { grid-column: span 6; }
+    .col-span-4 { grid-column: span 4; }
+    @media (max-width: 768px) { .col-span-6, .col-span-4 { grid-column: span 12; } }
+
+    .hero-card {
+      background: linear-gradient(135deg, #037EF3 0%, #7552CC 100%);
+      color: #fff; border: none; position: relative; overflow: hidden;
     }
+    .progress-track { height: 10px; background: rgba(100,116,139,0.16); border-radius: 999px; overflow: hidden; margin-top: 10px; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--blue), var(--purple)); transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
 
+    /* Content Grid */
+    .item-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; margin-top: 16px; }
+    .item-card { cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .item-card:hover { transform: translateY(-4px); border-color: var(--blue); }
+
+    .badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+    .badge-module { background: var(--blue-soft); color: var(--blue); }
+    .badge-done { background: rgba(16, 185, 129, 0.14); color: var(--green); }
+    .badge-fail { background: rgba(239, 68, 68, 0.14); color: var(--red); }
+
+    .search-input, .field {
+      width: 100%; padding: 11px 14px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--surface-solid);
+      color: var(--text); font-size: 14px; outline: none; font-family: inherit;
+    }
+    .search-input:focus, .field:focus { border-color: var(--blue); }
+
+    /* Player & Article */
+    .media-frame { position: relative; width: 100%; padding-top: 56.25%; border-radius: 16px; overflow: hidden; background: #000; margin-bottom: 18px; }
+    .media-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .article-body { line-height: 1.78; font-size: 15px; white-space: pre-wrap; }
+
+    /* Quiz Animations */
+    .quiz-stage { max-width: 720px; margin: 0 auto; }
+    .quiz-q-card { animation: slideIn 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+    .quiz-opt {
+      display: flex; align-items: center; gap: 12px; width: 100%;
+      padding: 14px 16px; border-radius: 14px; border: 1.5px solid var(--border);
+      background: var(--surface-solid); color: var(--text);
+      font-size: 14px; font-weight: 500; text-align: left; cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease;
+      margin-bottom: 10px;
+    }
+    .quiz-opt:hover { border-color: var(--blue); transform: translateX(4px); }
+    .quiz-opt.selected { border-color: var(--purple); background: var(--purple-soft); }
+    .quiz-opt-key {
+      width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center;
+      font-weight: 800; font-size: 12px; background: var(--blue-soft); color: var(--blue); flex-shrink: 0;
+    }
+    .quiz-opt.selected .quiz-opt-key { background: var(--purple); color: #fff; }
+    .result-emoji { font-size: 64px; display: inline-block; animation: popBounce 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .shake { animation: shake 0.45s ease; }
+
+    /* Modal */
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(17, 24, 39, 0.55);
-      z-index: 80;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center;
+      padding: 16px; z-index: 60;
+    }
+    .modal-box { max-width: 560px; width: 100%; max-height: 90vh; overflow-y: auto; }
+
+    /* Confetti */
+    .confetti-piece {
+      position: fixed; top: -12px; width: 10px; height: 10px; z-index: 100;
+      pointer-events: none; animation: confettiFall 2.8s linear forwards;
     }
 
-    .modal {
-      background: var(--surface);
-      border-radius: 16px;
-      padding: 24px;
-      width: 100%;
-      max-width: 480px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .video-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 20px; }
-    @media (max-width: 860px) { .video-grid { grid-template-columns: 1fr; } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes slideIn { from { opacity: 0; transform: translateX(24px) scale(0.98); } to { opacity: 1; transform: translateX(0) scale(1); } }
+    @keyframes popBounce { 0% { transform: scale(0.3); } 60% { transform: scale(1.2); } 100% { transform: scale(1); } }
+    @keyframes shake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
+    @keyframes confettiFall { to { transform: translateY(105vh) rotate(720deg); opacity: 0.2; } }
+    .page-enter { animation: fadeUp 0.35s ease; }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <button class="brand-btn" onclick="goHome()" title="Back to Home">
-      <img class="brand-logo" src="./assets/aiesec-human.png" alt="HouseofMaestro" />
-      <div>
-        <div class="brand-title">HouseofMaestro</div>
-        <div class="brand-sub">by Marketing AIESEC in Indonesia</div>
-      </div>
-    </button>
 
-    <nav class="nav-group" id="mainNav">
-      <button class="nav-btn active" data-view="home" onclick="switchView('home')">Home</button>
-      <button class="nav-btn" data-view="performance" onclick="switchView('performance')">LC Performance</button>
-      <button class="nav-btn" data-view="education" onclick="switchView('education')">Education</button>
-      <button class="nav-btn" data-view="xps" onclick="switchView('xps')">XPS</button>
-      <button class="nav-btn" data-view="profile" onclick="switchView('profile')">Profile</button>
-    </nav>
-  </header>
-
-  <main class="container">
-    <!-- 1. WELCOME -->
-    <section id="view-welcome" class="card" style="text-align:center; padding:48px 24px;">
-      <p class="muted" style="text-transform:uppercase; letter-spacing:0.08em;">by Marketing AIESEC in Indonesia</p>
-      <h1 style="font-size:34px; margin:10px 0;">HouseofMaestro</h1>
-      <p class="muted" style="max-width:540px; margin:0 auto 24px;">
-        National learning hub, LC performance tracker, and XPS leaderboard for AIESEC in Indonesia marketing members.
+  <!-- VIEW 1: WELCOME -->
+  <section id="view-welcome" class="gate-wrap">
+    <div class="card gate-card">
+      <div class="brand-pill">houseofZaret • BnM LMS</div>
+      <h1 style="font-size: 30px; margin-bottom: 10px;">Grow in Brand & Marketing</h1>
+      <p style="color: var(--muted); line-height: 1.65; margin-bottom: 28px;">
+        Ruang belajar eksklusif untuk video materi, artikel pengetahuan, dan kuis interaktif tim BnM.
       </p>
-      <button class="btn btn-primary" onclick="switchView('verify')">Continue with Google</button>
-    </section>
+      <button class="btn btn-primary" style="width: 100%;" onclick="showView('pin')">Mulai Masuk →</button>
+    </div>
+  </section>
 
-    <!-- 2. VERIFY / ONBOARDING -->
-    <section id="view-verify" class="card hidden" style="max-width:540px; margin:0 auto;">
-      <h2 style="margin-bottom:6px;">Verify & Onboard</h2>
-      <p class="muted" style="margin-bottom:18px;">Sign in with Google and select your official LC.</p>
+  <!-- VIEW 2: PIN GATE -->
+  <section id="view-pin" class="gate-wrap hidden">
+    <div class="card gate-card">
+      <div class="brand-pill">Akses Khusus Anggota</div>
+      <h2 style="font-size: 22px; margin-bottom: 6px;">Masukkan PIN Unik</h2>
+      <p style="color: var(--muted); font-size: 14px;">Sesi akan tersimpan aman di browser ini.</p>
+      <input id="pin-input" class="pin-input" type="password" inputmode="numeric" maxlength="8" placeholder="••••••" />
+      <div id="pin-error" class="error-text"></div>
+      <button id="pin-submit" class="btn btn-primary" style="width: 100%;" onclick="loginWithPin()">Masuk Dashboard</button>
+      <button class="btn btn-secondary" style="width: 100%; margin-top: 8px;" onclick="showView('welcome')">Kembali</button>
+    </div>
+  </section>
 
-      <div id="gSignInBtn" style="margin-bottom:18px;"></div>
+  <!-- APP SHELL -->
+  <div id="app-shell" class="hidden">
+    <header class="topbar">
+      <div style="display:flex; align-items:center; gap:20px; flex-wrap:wrap;">
+        <div class="logo" onclick="navigate('dashboard')">houseof<span>Zaret</span></div>
+        <nav class="nav-tabs">
+          <button class="nav-tab active" data-nav="dashboard" onclick="navigate('dashboard')">Dashboard</button>
+          <button class="nav-tab" data-nav="quizzes" onclick="navigate('quizzes')">Quiz Zone</button>
+          <button id="nav-admin-btn" class="nav-tab hidden" onclick="openAdminModal()">+ Admin</button>
+        </nav>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <button id="sync-btn" class="btn btn-secondary btn-sm" onclick="syncData()">↻ Refresh</button>
+        <button class="btn btn-ghost btn-sm" onclick="toggleTheme()" title="Ganti Tema">◐</button>
+        <button class="btn btn-secondary btn-sm" onclick="logout()">Keluar</button>
+      </div>
+    </header>
 
-      <form id="onboardingForm" style="display:flex; flex-direction:column; gap:12px;">
-        <input type="text" id="obFirstName" placeholder="First Name" required />
-        <input type="text" id="obLastName" placeholder="Last Name" required />
-        <input type="text" id="obNickname" placeholder="Nickname (shown on leaderboard)" required />
-
-        <select id="obLcSelect" required>
-          <option value="">Select Official LC (26 LCs)</option>
-        </select>
-
-        <select id="obHierarchy" onchange="syncRolePrefix()">
-          <option value="LCVP">LCVP</option>
-          <option value="TL">TL</option>
-          <option value="Manager">Manager</option>
-          <option value="Member">Member</option>
-        </select>
-        <input type="text" id="obRoleTitle" placeholder="Role Title (e.g. LCVP Brand & Marketing)" required />
-        <input type="text" id="obLcCode" placeholder="LC Access Code" required />
-
-        <button type="submit" class="btn btn-primary">Complete Verification</button>
-      </form>
-    </section>
-
-    <!-- 3. HOME -->
-    <section id="view-home" class="hidden">
-      <div class="grid-3" style="margin-bottom:20px;">
-        <div class="card">
-          <div class="muted">My XPS Score</div>
-          <div class="kpi-val" id="kpiXps">0.0</div>
-          <div class="muted" id="kpiMemberRank">Member Rank: -</div>
+    <!-- DASHBOARD -->
+    <main id="view-dashboard" class="container page-enter">
+      <div class="bento">
+        <div class="card hero-card col-span-12">
+          <h2 id="dash-greeting" style="font-size: 26px; margin-bottom: 6px;">Halo!</h2>
+          <p id="dash-role" style="opacity: 0.9; font-size: 14px;">This is how we Grow in Brand and Marketing.</p>
         </div>
-        <div class="card">
-          <div class="muted">My LC Rank</div>
-          <div class="kpi-val" id="kpiLcRank">-</div>
-          <div class="muted" id="kpiLcName">LC: -</div>
+        <div class="card col-span-4">
+          <div style="font-size: 13px; color: var(--muted);">Video Selesai</div>
+          <div id="stat-video" style="font-size: 26px; font-weight: 900; color: var(--blue); margin-top: 4px;">0 / 0</div>
+          <div class="progress-track"><div id="bar-video" class="progress-fill" style="width:0%"></div></div>
         </div>
-        <div class="card">
-          <div class="muted">Learning Progress</div>
-          <div class="kpi-val" id="kpiProgress">0%</div>
-          <div class="muted" id="kpiVideosDone">0 / 0 videos completed</div>
+        <div class="card col-span-4">
+          <div style="font-size: 13px; color: var(--muted);">Artikel Dibaca</div>
+          <div id="stat-article" style="font-size: 26px; font-weight: 900; color: var(--purple); margin-top: 4px;">0 / 0</div>
+          <div class="progress-track"><div id="bar-article" class="progress-fill" style="width:0%"></div></div>
+        </div>
+        <div class="card col-span-4">
+          <div style="font-size: 13px; color: var(--muted);">Quiz Lulus (≥80%)</div>
+          <div id="stat-quiz" style="font-size: 26px; font-weight: 900; color: var(--green); margin-top: 4px;">0 / 0</div>
+          <div class="progress-track"><div id="bar-quiz" class="progress-fill" style="width:0%"></div></div>
         </div>
       </div>
 
-      <div class="grid-3">
-        <div class="card" style="cursor:pointer;" onclick="switchView('performance')">
-          <h3>LC Performance</h3>
-          <p class="muted" style="margin-top:6px;">Dynamic datasets, month filters, semester & full term views.</p>
-        </div>
-        <div class="card" style="cursor:pointer;" onclick="switchView('education')">
-          <h3>Education Folder</h3>
-          <p class="muted" style="margin-top:6px;">Curated modules, strict 85% anti-skip tracking, bookmarks & notes.</p>
-        </div>
-        <div class="card" style="cursor:pointer;" onclick="switchView('xps')">
-          <h3>XPS Rankings</h3>
-          <p class="muted" style="margin-top:6px;">Top 30 members and Top 10 LCs (65% Performance + 35% Progress).</p>
-        </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom: 8px;">
+        <h3>Video Materi</h3>
+        <input id="search-input" class="search-input" style="max-width:300px" placeholder="Cari video atau artikel..." oninput="renderDashboard()" />
       </div>
-    </section>
+      <div id="video-grid" class="item-grid"></div>
 
-    <!-- 4. LC PERFORMANCE -->
-    <section id="view-performance" class="hidden">
+      <h3 style="margin-top: 36px;">Artikel & Bacaan</h3>
+      <div id="article-grid" class="item-grid"></div>
+    </main>
+
+    <!-- VIDEO PLAYER -->
+    <main id="view-player" class="container hidden page-enter">
+      <button class="btn btn-secondary btn-sm" style="margin-bottom:14px" onclick="navigate('dashboard')">← Kembali</button>
       <div class="card">
-        <h2 style="margin-bottom:12px;">LC Performance</h2>
-        <div class="toolbar">
-          <select id="perfDatasetSelect" onchange="loadPerformance()"></select>
-          <select id="perfPeriodSelect" onchange="renderPerfTable()">
-            <option value="ALL">All Periods</option>
-            <option value="MONTHLY">Monthly</option>
-            <option value="SEMESTER">Semester</option>
-            <option value="TERM">Full Term</option>
-            <option value="FEB">FEB</option>
-            <option value="MAR">MAR</option>
-            <option value="APR">APR</option>
-            <option value="MAY">MAY</option>
-            <option value="JUN">JUN</option>
-            <option value="JUL">JUL</option>
-            <option value="AUG">AUG</option>
-            <option value="SEP">SEP</option>
-            <option value="OCT">OCT</option>
-            <option value="NOV">NOV</option>
-            <option value="DEC">DEC</option>
-          </select>
-          <input type="text" id="perfSearch" placeholder="Filter LC..." oninput="renderPerfTable()" />
-        </div>
-        <div id="perfSkeleton" class="skeleton hidden"></div>
-        <div style="overflow-x:auto;">
-          <table>
-            <thead>
-              <tr>
-                <th class="sortable" onclick="setPerfSort('lc_name')">LC</th>
-                <th class="sortable" onclick="setPerfSort('period_start')">Period</th>
-                <th class="sortable" onclick="setPerfSort('metric')">Metric</th>
-                <th class="sortable" onclick="setPerfSort('value')">Value</th>
-              </tr>
-            </thead>
-            <tbody id="perfTableBody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. EDUCATION -->
-    <section id="view-education" class="hidden">
-      <div class="toolbar">
-        <input type="text" id="eduSearch" placeholder="Search title or topic..." oninput="renderVideoList()" />
-        <select id="eduFilter" onchange="renderVideoList()">
-          <option value="all">All</option>
-          <option value="unwatched">Unwatched</option>
-          <option value="completed">Completed</option>
-          <option value="bookmarked">Bookmarked</option>
-        </select>
-      </div>
-
-      <div class="video-grid">
-        <div class="card">
-          <div id="ytPlayerBox" style="aspect-ratio:16/9; background:#000; border-radius:12px; overflow:hidden;"></div>
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:14px;">
-            <div>
-              <h3 id="activeVideoTitle">Select a video</h3>
-              <p class="muted" id="activeVideoMeta">Watch at least 85% verified segments to complete.</p>
-            </div>
-            <button class="btn" id="bookmarkBtn" onclick="toggleBookmark()">Bookmark</button>
+        <div class="media-frame"><iframe id="yt-iframe" allowfullscreen></iframe></div>
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
+          <div>
+            <span id="player-module" class="badge badge-module"></span>
+            <h2 id="player-title" style="margin-top:8px"></h2>
+            <p id="player-duration" style="font-size:13px; color:var(--muted); margin-top:4px"></p>
           </div>
+          <button id="toggle-video-btn" class="btn btn-primary" onclick="toggleVideoWatched()">Tandai Sudah Ditonton</button>
+        </div>
+        <hr style="border:none; border-top:1px solid var(--border); margin:16px 0" />
+        <p id="player-desc" class="article-body"></p>
+      </div>
+    </main>
 
-          <div style="margin-top:14px;">
-            <strong>Key Takeaways</strong>
-            <p class="muted" id="activeTakeaways" style="margin-top:4px;">-</p>
-            <a id="activeResourceLink" href="#" target="_blank" rel="noopener" class="hidden" style="display:inline-block; margin-top:8px; color:var(--blue); font-size:13px;">Open Resource Deck / Brief</a>
+    <!-- ARTICLE READER -->
+    <main id="view-article" class="container hidden page-enter">
+      <button class="btn btn-secondary btn-sm" style="margin-bottom:14px" onclick="navigate('dashboard')">← Kembali</button>
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+          <div>
+            <span id="art-module" class="badge badge-module"></span>
+            <h2 id="art-title" style="margin-top:8px"></h2>
+            <p id="art-time" style="font-size:13px; color:var(--muted); margin-top:4px"></p>
           </div>
-
-          <div style="margin-top:16px;">
-            <label class="muted" for="personalNotes"><strong>Personal Study Notes</strong> (autosaved)</label>
-            <textarea id="personalNotes" rows="4" placeholder="Write hooks, brief insights, or takeaways..." oninput="onNotesInput()"></textarea>
-            <div class="muted" id="notesStatus" style="margin-top:4px;">Saved locally</div>
-          </div>
+          <button id="toggle-art-btn" class="btn btn-purple" onclick="toggleArticleRead()">Tandai Sudah Dibaca</button>
         </div>
+        <div id="art-doc-wrap" class="media-frame hidden"><iframe id="art-doc-iframe"></iframe></div>
+        <div id="art-body" class="article-body"></div>
+      </div>
+    </main>
 
-        <div class="card">
-          <h3 style="margin-bottom:12px;">Curriculum</h3>
-          <div id="videoSkeleton" class="skeleton hidden"></div>
-          <div id="videoList" style="display:flex; flex-direction:column; gap:10px;"></div>
+    <!-- QUIZ LIST -->
+    <main id="view-quizzes" class="container hidden page-enter">
+      <div class="card hero-card" style="margin-bottom:20px;">
+        <h2 style="font-size:24px;">Quiz Zone ✨</h2>
+        <p style="opacity:0.9; font-size:14px; margin-top:4px;">Pilih quiz di bawah ini. Minimal skor <b>80%</b> untuk dinyatakan lulus!</p>
+      </div>
+      <div id="quiz-grid" class="item-grid"></div>
+    </main>
+
+    <!-- QUIZ RUNNER -->
+    <main id="view-quiz-runner" class="container hidden page-enter">
+      <div class="quiz-stage">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <button class="btn btn-secondary btn-sm" onclick="navigate('quizzes')">← Daftar Quiz</button>
+          <span id="quiz-progress-text" style="font-size:13px; font-weight:700; color:var(--muted);">1 / 5</span>
         </div>
+        <div class="progress-track" style="margin-bottom:18px;"><div id="quiz-progress-bar" class="progress-fill" style="width:0%"></div></div>
+        <div id="quiz-card-slot" class="card quiz-q-card"></div>
       </div>
-    </section>
+    </main>
+  </div>
 
-    <!-- 6. XPS -->
-    <section id="view-xps" class="hidden">
-      <div class="toolbar">
-        <button class="btn btn-primary" id="tabXpsMembers" onclick="switchXpsTab('members')">Top 30 Members</button>
-        <button class="btn" id="tabXpsLc" onclick="switchXpsTab('lc')">Top 10 LCs</button>
+  <!-- ADMIN MODAL -->
+  <div id="admin-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeAdminModal()">
+    <div class="card modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h3>Panel Admin (Tambah / Duplicate)</h3>
+        <button class="btn btn-ghost btn-sm" onclick="closeAdminModal()">✕</button>
       </div>
-      <div class="card" style="overflow-x:auto;">
-        <div id="xpsSkeleton" class="skeleton hidden"></div>
-        <table id="xpsTable"></table>
+      <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:16px;">
+        <button class="btn btn-secondary btn-sm" onclick="renderAdminTab('video')">+ Video</button>
+        <button class="btn btn-secondary btn-sm" onclick="renderAdminTab('article')">+ Artikel</button>
+        <button class="btn btn-secondary btn-sm" onclick="renderAdminTab('quiz')">+ Soal Quiz</button>
+        <button class="btn btn-secondary btn-sm" onclick="renderAdminTab('dup')">Duplicate Quiz</button>
       </div>
-    </section>
-
-    <!-- 7. PROFILE -->
-    <section id="view-profile" class="hidden">
-      <div class="card" style="max-width:520px;">
-        <h2 style="margin-bottom:12px;">Member Profile</h2>
-        <div style="display:flex; flex-direction:column; gap:12px;">
-          <input type="text" id="profEmail" disabled />
-          <input type="text" id="profLc" disabled />
-          <input type="text" id="profNickname" placeholder="Nickname" />
-          <input type="text" id="profRoleTitle" placeholder="Role Title" />
-          <button class="btn btn-primary" onclick="saveProfile()">Save Profile</button>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <button class="feedback-fab" onclick="openFeedbackModal()">Report Issue</button>
-
-  <div class="modal-backdrop hidden" id="feedbackModal">
-    <div class="modal">
-      <h3>Report Issue / Feedback</h3>
-      <select id="fbCategory">
-        <option value="Bug">Bug</option>
-        <option value="Data Error">Data Error</option>
-        <option value="Video Issue">Video Issue</option>
-        <option value="Suggestion">Suggestion</option>
-        <option value="Complaint">Complaint</option>
-      </select>
-      <textarea id="fbMessage" rows="4" placeholder="Describe what happened..."></textarea>
-      <div style="display:flex; gap:8px; justify-content:flex-end;">
-        <button class="btn" onclick="closeFeedbackModal()">Cancel</button>
-        <button class="btn btn-primary" onclick="submitFeedback()">Send to Sheets</button>
-      </div>
+      <div id="admin-form-slot"></div>
+      <div id="admin-status" style="font-size:13px; margin-top:12px;"></div>
     </div>
   </div>
 
-  <div class="toast-wrap" id="toastWrap"></div>
-
   <script>
-    const CONFIG = {
-      API_URL: 'PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE',
-      GOOGLE_CLIENT_ID: 'PASTE_YOUR_GOOGLE_OAUTH_CLIENT_ID_HERE'
-    };
+    const API_URL = 'GANTI_DENGAN_WEB_APP_URL_APPS_SCRIPT_KAMU';
 
-    const OFFICIAL_LCS = [
-      { lc_id: 'BDG', lc_name: 'AIESEC in Bandung' },
-      { lc_id: 'BINUS', lc_name: 'AIESEC in Binus' },
-      { lc_id: 'IPB', lc_name: 'AIESEC in IPB' },
-      { lc_id: 'PM', lc_name: 'AIESEC in PM' },
-      { lc_id: 'PU', lc_name: 'AIESEC in PU' },
-      { lc_id: 'SMG', lc_name: 'AIESEC in Semarang' },
-      { lc_id: 'SBY', lc_name: 'AIESEC in Surabaya' },
-      { lc_id: 'UB', lc_name: 'AIESEC in UB' },
-      { lc_id: 'UGM', lc_name: 'AIESEC in UGM' },
-      { lc_id: 'UI', lc_name: 'AIESEC in UI' },
-      { lc_id: 'UINJKT', lc_name: 'AIESEC in UIN JKT' },
-      { lc_id: 'UKSW', lc_name: 'AIESEC in UKSW' },
-      { lc_id: 'UMM', lc_name: 'AIESEC in UMM' },
-      { lc_id: 'UNAND', lc_name: 'AIESEC in UNAND' },
-      { lc_id: 'UNEJ', lc_name: 'AIESEC in UNEJ' },
-      { lc_id: 'UNHAS', lc_name: 'AIESEC in UNHAS' },
-      { lc_id: 'UNILA', lc_name: 'AIESEC in UNILA' },
-      { lc_id: 'UNJ', lc_name: 'AIESEC in UNJ' },
-      { lc_id: 'UNPAD', lc_name: 'AIESEC in UNPAD' },
-      { lc_id: 'UNS', lc_name: 'AIESEC in UNS' },
-      { lc_id: 'UNSOED', lc_name: 'AIESEC in UNSOED' },
-      { lc_id: 'UNSRI', lc_name: 'AIESEC in UNSRI' },
-      { lc_id: 'UNTAN', lc_name: 'AIESEC in UNTAN' },
-      { lc_id: 'UPNVJ', lc_name: 'AIESEC in UPNVJ' },
-      { lc_id: 'UPNVY', lc_name: 'AIESEC in UPNVY' },
-      { lc_id: 'USU', lc_name: 'AIESEC in USU' }
-    ];
-
-    const state = {
-      idToken: '',
-      profile: null,
+    let state = {
+      pin: sessionStorage.getItem('lms_pin') || '',
+      member: null,
       videos: [],
-      progress: {},
-      notes: {},
-      activeVideoId: null,
-      perfDatasets: [],
-      perfRows: [],
-      perfSortKey: 'value',
-      perfSortAsc: false,
-      xpsMembers: [],
-      xpsLc: [],
-      currentView: 'welcome',
-      notesTimer: null,
-      ytPlayer: null,
-      heartbeatTimer: null,
-      trackerTimer: null,
-      watchedIntervals: [],
-      safeMaxPos: 0,
-      lastTickPos: 0,
-      seekJumps: 0
+      articles: [],
+      quizzes: [],
+      completedVideoIds: new Set(),
+      completedArticleIds: new Set(),
+      quizAttempts: [],
+      currentVideoId: null,
+      currentArticleId: null,
+      activeQuiz: null,
+      quizIndex: 0,
+      quizAnswers: {}
     };
 
-    function populateLcSelect(options) {
-      const list = Array.isArray(options) && options.length ? options : OFFICIAL_LCS;
-      const sel = document.getElementById('obLcSelect');
-      sel.innerHTML = '<option value="">Select Official LC (26 LCs)</option>' +
-        list.map(o => `<option value="${o.lc_id}">${o.lc_name}</option>`).join('');
+    function applyTheme(t) {
+      document.documentElement.setAttribute('data-theme', t);
+      localStorage.setItem('lms_theme', t);
     }
-
-    function showToast(msg) {
-      const wrap = document.getElementById('toastWrap');
-      const el = document.createElement('div');
-      el.className = 'toast';
-      el.textContent = msg;
-      wrap.appendChild(el);
-      setTimeout(() => el.remove(), 3200);
+    function toggleTheme() {
+      const cur = document.documentElement.getAttribute('data-theme');
+      applyTheme(cur === 'dark' ? 'light' : 'dark');
     }
+    applyTheme(localStorage.getItem('lms_theme') || 'light');
 
-    function goHome() {
-      switchView(state.profile ? 'home' : 'welcome');
-    }
-
-    function switchView(view) {
-      state.currentView = view;
-      document.querySelectorAll('main > section').forEach(sec => sec.classList.add('hidden'));
-      const target = document.getElementById('view-' + view);
-      if (target) target.classList.remove('hidden');
-
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.view === view);
-      });
-
-      if (view === 'performance' && state.profile) loadPerformance();
-      if (view === 'xps' && state.profile) loadXps();
-      if (view === 'profile' && state.profile) fillProfileForm();
-    }
-
-    function syncRolePrefix() {
-      const h = document.getElementById('obHierarchy').value;
-      const roleInput = document.getElementById('obRoleTitle');
-      if (!roleInput.value.trim()) roleInput.value = h + ' ';
-    }
-
-    async function apiGet(params) {
-      const url = CONFIG.API_URL + '?' + new URLSearchParams(params).toString();
-      const res = await fetch(url);
-      return res.json();
-    }
-
-    async function apiPost(payload) {
-      const res = await fetch(CONFIG.API_URL, {
+    async function apiCall(payload) {
+      const res = await fetch(API_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ ...payload, idToken: state.idToken })
+        body: JSON.stringify(payload)
       });
       return res.json();
     }
 
-    window.onload = function () {
-      populateLcSelect(OFFICIAL_LCS);
-      if (window.google && CONFIG.GOOGLE_CLIENT_ID.includes('.apps.googleusercontent.com')) {
-        google.accounts.id.initialize({
-          client_id: CONFIG.GOOGLE_CLIENT_ID,
-          callback: handleGoogleCredential
-        });
-        google.accounts.id.renderButton(document.getElementById('gSignInBtn'), {
-          theme: 'outline',
-          size: 'large'
-        });
-      }
-    };
-
-    async function handleGoogleCredential(response) {
-      state.idToken = response.credential;
-      showToast('Verifying Google account...');
-      const data = await apiGet({ action: 'bootstrap', idToken: state.idToken });
-      if (!data.ok) {
-        showToast(data.error || 'Verification failed');
-        return;
-      }
-      populateLcSelect(data.lc_options || OFFICIAL_LCS);
-      if (data.needs_onboarding) {
-        switchView('verify');
-        showToast('Please complete LC onboarding');
-        return;
-      }
-      hydrateApp(data);
-      switchView('home');
-      showToast('Welcome back, ' + (state.profile.nickname || 'Member'));
+    function showView(view) {
+      ['view-welcome', 'view-pin', 'app-shell'].forEach(id => document.getElementById(id).classList.add('hidden'));
+      if (view === 'welcome') document.getElementById('view-welcome').classList.remove('hidden');
+      else if (view === 'pin') document.getElementById('view-pin').classList.remove('hidden');
+      else document.getElementById('app-shell').classList.remove('hidden');
     }
 
-    function hydrateApp(data) {
-      state.profile = data.profile;
-      state.videos = (data.videos || []).filter(v => String(v.status || '').toLowerCase() === 'published');
-      state.progress = data.progress || {};
-      state.notes = data.notes || {};
-      state.perfDatasets = data.perf_datasets || [];
-
-      document.getElementById('kpiXps').textContent = Number(data.summary?.xps || 0).toFixed(1);
-      document.getElementById('kpiMemberRank').textContent = 'Member Rank: #' + (data.summary?.member_rank || '-');
-      document.getElementById('kpiLcRank').textContent = '#' + (data.summary?.lc_rank || '-');
-      document.getElementById('kpiLcName').textContent = 'LC: ' + (state.profile.lc_name || '-');
-
-      const doneCount = state.videos.filter(v => state.progress[v.video_id]?.completed).length;
-      const pct = state.videos.length ? Math.round((doneCount / state.videos.length) * 100) : 0;
-      document.getElementById('kpiProgress').textContent = pct + '%';
-      document.getElementById('kpiVideosDone').textContent = `${doneCount} / ${state.videos.length} videos completed`;
-
-      const dsSelect = document.getElementById('perfDatasetSelect');
-      dsSelect.innerHTML = state.perfDatasets.map(d => `<option value="${d.dataset_id}">${d.label}</option>`).join('');
-
-      renderVideoList();
-      if (state.videos.length && !state.activeVideoId) {
-        selectVideo(state.videos[0].video_id);
-      }
+    function navigate(page) {
+      document.getElementById('yt-iframe').src = '';
+      ['view-dashboard', 'view-player', 'view-article', 'view-quizzes', 'view-quiz-runner']
+        .forEach(id => document.getElementById(id).classList.add('hidden'));
+      document.querySelectorAll('.nav-tab[data-nav]').forEach(b => b.classList.toggle('active', b.dataset.nav === page));
+      if (page === 'dashboard') { renderDashboard(); document.getElementById('view-dashboard').classList.remove('hidden'); }
+      if (page === 'quizzes') { renderQuizList(); document.getElementById('view-quizzes').classList.remove('hidden'); }
+      if (page === 'player') document.getElementById('view-player').classList.remove('hidden');
+      if (page === 'article') document.getElementById('view-article').classList.remove('hidden');
+      if (page === 'quiz-runner') document.getElementById('view-quiz-runner').classList.remove('hidden');
+      showView('app');
     }
 
-    document.getElementById('onboardingForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const lcId = document.getElementById('obLcSelect').value;
-      const lcObj = OFFICIAL_LCS.find(x => x.lc_id === lcId);
-      if (!lcObj) {
-        showToast('Please pick a valid LC from the list.');
-        return;
-      }
+    function hydrate(data) {
+      state.member = data.member;
+      state.videos = data.videos || [];
+      state.articles = data.articles || [];
+      state.quizzes = data.quizzes || [];
+      state.completedVideoIds = new Set(data.completedVideoIds || []);
+      state.completedArticleIds = new Set(data.completedArticleIds || []);
+      state.quizAttempts = data.quizAttempts || [];
 
-      const res = await apiPost({
-        action: 'register_member',
-        first_name: document.getElementById('obFirstName').value.trim(),
-        last_name: document.getElementById('obLastName').value.trim(),
-        nickname: document.getElementById('obNickname').value.trim(),
-        lc_id: lcObj.lc_id,
-        lc_name: lcObj.lc_name,
-        role_hierarchy: document.getElementById('obHierarchy').value,
-        role_title: document.getElementById('obRoleTitle').value.trim(),
-        lc_code: document.getElementById('obLcCode').value.trim()
-      });
+      document.getElementById('dash-greeting').textContent = `Halo, ${state.member.name}!`;
+      document.getElementById('dash-role').textContent = `${state.member.role} • This is how we Grow in Brand and Marketing.`;
+      document.getElementById('nav-admin-btn').classList.toggle('hidden', !state.member.isAdmin);
+    }
 
-      if (!res.ok) {
-        showToast(res.error || 'Verification failed.');
-        return;
-      }
+    async function loginWithPin() {
+      const pin = document.getElementById('pin-input').value.trim();
+      const err = document.getElementById('pin-error');
+      const btn = document.getElementById('pin-submit');
+      if (!/^\d{4,8}$/.test(pin)) { err.textContent = 'Masukkan 4-8 digit angka.'; return; }
+      err.textContent = ''; btn.disabled = true; btn.textContent = 'Memeriksa...';
+      try {
+        const data = await apiCall({ action: 'login', pin });
+        if (!data.ok) { err.textContent = data.error; return; }
+        state.pin = pin;
+        sessionStorage.setItem('lms_pin', pin);
+        hydrate(data);
+        navigate('dashboard');
+      } catch (e) { err.textContent = 'Gagal terhubung ke Apps Script.'; }
+      finally { btn.disabled = false; btn.textContent = 'Masuk Dashboard'; }
+    }
 
-      showToast('Verified! Loading HouseofMaestro...');
-      const boot = await apiGet({ action: 'bootstrap', idToken: state.idToken });
-      if (boot.ok) {
-        hydrateApp(boot);
-        switchView('home');
-      }
-    });
+    async function syncData() {
+      if (!state.pin) return;
+      const btn = document.getElementById('sync-btn');
+      btn.textContent = '↻ Syncing...'; btn.disabled = true;
+      try {
+        const data = await apiCall({ action: 'sync', pin: state.pin });
+        if (data.ok) { hydrate(data); renderDashboard(); renderQuizList(); }
+      } finally { btn.textContent = '↻ Refresh'; btn.disabled = false; }
+    }
 
-    function renderVideoList() {
-      const q = (document.getElementById('eduSearch').value || '').toLowerCase();
-      const filter = document.getElementById('eduFilter').value;
-      const list = document.getElementById('videoList');
+    function updateStats() {
+      const vTot = state.videos.length, vDone = state.videos.filter(v => state.completedVideoIds.has(String(v.id))).length;
+      const aTot = state.articles.length, aDone = state.articles.filter(a => state.completedArticleIds.has(String(a.id))).length;
+      const qTot = state.quizzes.length;
+      const passedSet = new Set(state.quizAttempts.filter(a => a.passed).map(a => a.quiz_id));
+      const qDone = state.quizzes.filter(q => passedSet.has(q.quiz_id)).length;
 
-      const filtered = state.videos.filter(v => {
-        const matchText = `${v.title} ${v.module || ''} ${v.description || ''}`.toLowerCase().includes(q);
-        const prog = state.progress[v.video_id] || {};
-        const note = state.notes[v.video_id] || loadLocalNote(v.video_id);
-        if (filter === 'completed' && !prog.completed) return false;
-        if (filter === 'unwatched' && prog.completed) return false;
-        if (filter === 'bookmarked' && !note.bookmarked) return false;
-        return matchText;
-      });
+      document.getElementById('stat-video').textContent = `${vDone} / ${vTot}`;
+      document.getElementById('bar-video').style.width = `${vTot ? (vDone / vTot) * 100 : 0}%`;
+      document.getElementById('stat-article').textContent = `${aDone} / ${aTot}`;
+      document.getElementById('bar-article').style.width = `${aTot ? (aDone / aTot) * 100 : 0}%`;
+      document.getElementById('stat-quiz').textContent = `${qDone} / ${qTot}`;
+      document.getElementById('bar-quiz').style.width = `${qTot ? (qDone / qTot) * 100 : 0}%`;
+    }
 
-      list.innerHTML = filtered.map(v => {
-        const done = state.progress[v.video_id]?.completed ? 'Completed' : 'In Progress';
-        return `
-          <div class="card" style="padding:14px; cursor:pointer;" onclick="selectVideo('${v.video_id}')">
-            <div style="font-weight:700;">${v.title}</div>
-            <div class="muted">${v.module || 'Module'} - ${done}</div>
+    function renderDashboard() {
+      updateStats();
+      const q = (document.getElementById('search-input')?.value || '').toLowerCase();
+
+      const vids = state.videos.filter(v => String(v.title).toLowerCase().includes(q) || String(v.module).toLowerCase().includes(q));
+      document.getElementById('video-grid').innerHTML = vids.length ? vids.map(v => `
+        <div class="card item-card" onclick="openVideo('${v.id}')">
+          <div>
+            <div style="display:flex; justify-content:space-between; gap:8px; margin-bottom:10px;">
+              <span class="badge badge-module">${v.module}</span>
+              ${state.completedVideoIds.has(String(v.id)) ? '<span class="badge badge-done">Selesai</span>' : ''}
+            </div>
+            <h4>${v.title}</h4>
           </div>
-        `;
-      }).join('') || '<p class="muted">No matching videos.</p>';
+          <div style="font-size:12px; color:var(--muted);">▶ Durasi: ${v.duration}</div>
+        </div>`).join('') : '<p style="color:var(--muted); font-size:14px;">Belum ada video.</p>';
+
+      const arts = state.articles.filter(a => String(a.title).toLowerCase().includes(q) || String(a.module).toLowerCase().includes(q));
+      document.getElementById('article-grid').innerHTML = arts.length ? arts.map(a => `
+        <div class="card item-card" onclick="openArticle('${a.id}')">
+          <div>
+            <div style="display:flex; justify-content:space-between; gap:8px; margin-bottom:10px;">
+              <span class="badge badge-module">${a.module}</span>
+              ${state.completedArticleIds.has(String(a.id)) ? '<span class="badge badge-done">Dibaca</span>' : ''}
+            </div>
+            <h4>${a.title}</h4>
+          </div>
+          <div style="font-size:12px; color:var(--muted);">📄 ${a.read_time || '5 min'} baca</div>
+        </div>`).join('') : '<p style="color:var(--muted); font-size:14px;">Belum ada artikel.</p>';
     }
 
-    function selectVideo(videoId) {
-      const video = state.videos.find(v => String(v.video_id) === String(videoId));
-      if (!video) return;
-      state.activeVideoId = video.video_id;
-      state.watchedIntervals = [];
-      state.safeMaxPos = Number(state.progress[video.video_id]?.max_pos_sec || 0);
-      state.lastTickPos = 0;
-      state.seekJumps = 0;
-
-      document.getElementById('activeVideoTitle').textContent = video.title;
-      document.getElementById('activeVideoMeta').textContent = `Module: ${video.module || '-'} | Target: ${Math.round((Number(video.min_watch_pct || 0.85)) * 100)}%`;
-      document.getElementById('activeTakeaways').textContent = video.key_takeaways || '-';
-
-      const link = document.getElementById('activeResourceLink');
-      if (video.resources_url) {
-        link.href = video.resources_url;
-        link.classList.remove('hidden');
-      } else {
-        link.classList.add('hidden');
-      }
-
-      const localNote = loadLocalNote(video.video_id);
-      const serverNote = state.notes[video.video_id] || {};
-      const merged = {
-        notes: localNote.notes || serverNote.notes || '',
-        bookmarked: Boolean(localNote.bookmarked ?? serverNote.bookmarked)
-      };
-      document.getElementById('personalNotes').value = merged.notes;
-      document.getElementById('bookmarkBtn').textContent = merged.bookmarked ? 'Bookmarked' : 'Bookmark';
-
-      mountYoutubePlayer(video.youtube_id);
+    function openVideo(id) {
+      const v = state.videos.find(x => String(x.id) === String(id));
+      if (!v) return;
+      state.currentVideoId = String(v.id);
+      document.getElementById('yt-iframe').src = `https://www.youtube.com/embed/${v.youtube_id}?rel=0&modestbranding=1`;
+      document.getElementById('player-module').textContent = v.module;
+      document.getElementById('player-title').textContent = v.title;
+      document.getElementById('player-duration').textContent = `Durasi: ${v.duration}`;
+      document.getElementById('player-desc').textContent = v.description || '';
+      syncVideoBtn(); navigate('player');
     }
-
-    function mountYoutubePlayer(ytId) {
-      clearInterval(state.heartbeatTimer);
-      clearInterval(state.trackerTimer);
-
-      if (state.ytPlayer && state.ytPlayer.loadVideoById) {
-        state.ytPlayer.loadVideoById(ytId);
-      } else if (window.YT && window.YT.Player) {
-        state.ytPlayer = new YT.Player('ytPlayerBox', {
-          videoId: ytId,
-          playerVars: { rel: 0, modestbranding: 1 },
-          events: { onStateChange: onPlayerStateChange }
-        });
-      }
-
-      state.trackerTimer = setInterval(trackVideoIntervals, 1500);
-      state.heartbeatTimer = setInterval(sendHeartbeat, 25000);
+    function syncVideoBtn() {
+      const done = state.completedVideoIds.has(state.currentVideoId);
+      const b = document.getElementById('toggle-video-btn');
+      b.textContent = done ? '✓ Sudah Ditonton' : 'Tandai Sudah Ditonton';
+      b.className = done ? 'btn btn-purple' : 'btn btn-primary';
     }
-
-    function mergeInterval(start, end) {
-      if (end <= start) return;
-      state.watchedIntervals.push([start, end]);
-      state.watchedIntervals.sort((a, b) => a[0] - b[0]);
-      const merged = [state.watchedIntervals[0]];
-      for (let i = 1; i < state.watchedIntervals.length; i++) {
-        const last = merged[merged.length - 1];
-        const curr = state.watchedIntervals[i];
-        if (curr[0] <= last[1] + 1) {
-          last[1] = Math.max(last[1], curr[1]);
-        } else {
-          merged.push(curr);
-        }
-      }
-      state.watchedIntervals = merged;
-    }
-
-    function getMergedWatchedSec() {
-      return state.watchedIntervals.reduce((acc, seg) => acc + Math.max(0, seg[1] - seg[0]), 0);
-    }
-
-    function trackVideoIntervals() {
-      if (!state.ytPlayer || !state.ytPlayer.getPlayerState || document.hidden) return;
-      if (state.ytPlayer.getPlayerState() !== 1) return;
-
-      const pos = Number(state.ytPlayer.getCurrentTime() || 0);
-      const rate = Number(state.ytPlayer.getPlaybackRate ? state.ytPlayer.getPlaybackRate() : 1) || 1;
-      const delta = pos - state.lastTickPos;
-
-      if (delta > 3.5 * rate + 2.5 && pos > state.safeMaxPos + 3) {
-        state.seekJumps += 1;
-        state.ytPlayer.seekTo(state.safeMaxPos, true);
-        showToast('Skipping ahead is restricted until watched.');
-        state.lastTickPos = state.safeMaxPos;
-        return;
-      }
-
-      if (delta > 0 && delta <= 4.5 * rate) {
-        mergeInterval(state.lastTickPos, pos);
-        state.safeMaxPos = Math.max(state.safeMaxPos, pos);
-      }
-      state.lastTickPos = pos;
-    }
-
-    function onPlayerStateChange(event) {
-      if (event.data === YT.PlayerState.PLAYING) {
-        state.lastTickPos = Number(state.ytPlayer.getCurrentTime ? state.ytPlayer.getCurrentTime() : 0);
-      }
-    }
-
-    async function sendHeartbeat() {
-      if (!state.profile || !state.activeVideoId || document.hidden) return;
-      const prevWatched = Number(state.progress[state.activeVideoId]?.watched_sec || 0);
-      const sessionWatched = getMergedWatchedSec();
-      const totalWatched = Math.max(prevWatched, sessionWatched);
-
-      const res = await apiPost({
-        action: 'video_heartbeat',
-        video_id: state.activeVideoId,
-        watched_sec: totalWatched,
-        max_pos_sec: state.safeMaxPos,
-        seek_jumps: state.seekJumps
-      });
-
+    async function toggleVideoWatched() {
+      const res = await apiCall({ action: 'toggle_video_progress', pin: state.pin, video_id: state.currentVideoId });
       if (res.ok) {
-        state.progress[state.activeVideoId] = {
-          ...(state.progress[state.activeVideoId] || {}),
-          watched_sec: res.watched_sec,
-          completed: Boolean(res.completed)
-        };
-        if (res.completed) {
-          renderVideoList();
-          showToast('Video completed and verified.');
-        }
+        if (res.completed) state.completedVideoIds.add(state.currentVideoId);
+        else state.completedVideoIds.delete(state.currentVideoId);
+        syncVideoBtn(); updateStats();
       }
     }
 
-    function noteStorageKey(videoId) {
-      return `hom_note_${state.profile?.email || 'anon'}_${videoId}`;
+    function openArticle(id) {
+      const a = state.articles.find(x => String(x.id) === String(id));
+      if (!a) return;
+      state.currentArticleId = String(a.id);
+      document.getElementById('art-module').textContent = a.module;
+      document.getElementById('art-title').textContent = a.title;
+      document.getElementById('art-time').textContent = `${a.read_time || '5 min'} baca`;
+      document.getElementById('art-body').textContent = a.body || '';
+      const docWrap = document.getElementById('art-doc-wrap');
+      if (a.doc_url) {
+        docWrap.classList.remove('hidden');
+        document.getElementById('art-doc-iframe').src = a.doc_url.replace('/edit', '/preview');
+      } else docWrap.classList.add('hidden');
+      syncArtBtn(); navigate('article');
+    }
+    function syncArtBtn() {
+      const done = state.completedArticleIds.has(state.currentArticleId);
+      const b = document.getElementById('toggle-art-btn');
+      b.textContent = done ? '✓ Sudah Dibaca' : 'Tandai Sudah Dibaca';
+      b.className = done ? 'btn btn-primary' : 'btn btn-purple';
+    }
+    async function toggleArticleRead() {
+      const res = await apiCall({ action: 'toggle_article_progress', pin: state.pin, article_id: state.currentArticleId });
+      if (res.ok) {
+        if (res.completed) state.completedArticleIds.add(state.currentArticleId);
+        else state.completedArticleIds.delete(state.currentArticleId);
+        syncArtBtn(); updateStats();
+      }
     }
 
-    function loadLocalNote(videoId) {
-      try { return JSON.parse(localStorage.getItem(noteStorageKey(videoId)) || '{}'); }
-      catch (_) { return {}; }
-    }
-
-    function saveLocalNote(videoId, payload) {
-      localStorage.setItem(noteStorageKey(videoId), JSON.stringify(payload));
-    }
-
-    function onNotesInput() {
-      if (!state.activeVideoId) return;
-      const notes = document.getElementById('personalNotes').value;
-      const current = loadLocalNote(state.activeVideoId);
-      const next = { ...current, notes };
-      saveLocalNote(state.activeVideoId, next);
-      document.getElementById('notesStatus').textContent = 'Saving...';
-
-      clearTimeout(state.notesTimer);
-      state.notesTimer = setTimeout(() => syncNoteToSheet(state.activeVideoId, next), 2500);
-    }
-
-    function toggleBookmark() {
-      if (!state.activeVideoId) return;
-      const current = loadLocalNote(state.activeVideoId);
-      const next = { ...current, bookmarked: !current.bookmarked, notes: document.getElementById('personalNotes').value };
-      saveLocalNote(state.activeVideoId, next);
-      document.getElementById('bookmarkBtn').textContent = next.bookmarked ? 'Bookmarked' : 'Bookmark';
-      syncNoteToSheet(state.activeVideoId, next);
-      renderVideoList();
-    }
-
-    async function syncNoteToSheet(videoId, payload) {
-      if (!state.profile) return;
-      const res = await apiPost({
-        action: 'save_notes',
-        video_id: videoId,
-        bookmarked: Boolean(payload.bookmarked),
-        notes: payload.notes || ''
-      });
-      document.getElementById('notesStatus').textContent = res.ok ? 'Synced to Google Sheets' : 'Saved locally';
-    }
-
-    async function loadPerformance() {
-      const ds = document.getElementById('perfDatasetSelect').value;
-      const skel = document.getElementById('perfSkeleton');
-      skel.classList.remove('hidden');
-      const res = await apiGet({ action: 'performance', idToken: state.idToken, datasetId: ds });
-      skel.classList.add('hidden');
-      if (!res.ok) {
-        showToast(res.error || 'Failed to load performance');
+    // --- QUIZ ZONE ---
+    function renderQuizList() {
+      const grid = document.getElementById('quiz-grid');
+      if (!state.quizzes.length) {
+        grid.innerHTML = '<p style="color:var(--muted)">Belum ada quiz. Tambahkan lewat Spreadsheet atau Panel Admin.</p>';
         return;
       }
-      state.perfRows = res.rows || [];
-      renderPerfTable();
+      grid.innerHTML = state.quizzes.map(q => {
+        const myAttempts = state.quizAttempts.filter(a => a.quiz_id === q.quiz_id);
+        const best = myAttempts.length ? Math.max(...myAttempts.map(a => a.score)) : null;
+        const passed = myAttempts.some(a => a.passed);
+        return `
+          <div class="card item-card" onclick="startQuiz('${q.quiz_id}')">
+            <div>
+              <div style="display:flex; justify-content:space-between; gap:8px; margin-bottom:10px;">
+                <span class="badge badge-module">${q.module}</span>
+                ${passed ? '<span class="badge badge-done">LULUS</span>' : (best !== null ? `<span class="badge badge-fail">Best: ${best}%</span>` : '')}
+              </div>
+              <h4>${q.quiz_title}</h4>
+              <p style="font-size:13px; color:var(--muted); margin-top:6px;">${q.questions.length} soal • Passing grade 80%</p>
+            </div>
+            <button class="btn btn-primary btn-sm" style="width:100%;">${passed ? 'Ulangi Quiz' : 'Mulai Quiz →'}</button>
+          </div>`;
+      }).join('');
     }
 
-    function setPerfSort(key) {
-      if (state.perfSortKey === key) {
-        state.perfSortAsc = !state.perfSortAsc;
+    function startQuiz(quizId) {
+      const q = state.quizzes.find(x => x.quiz_id === quizId);
+      if (!q) return;
+      state.activeQuiz = q;
+      state.quizIndex = 0;
+      state.quizAnswers = {};
+      navigate('quiz-runner');
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      const q = state.activeQuiz;
+      const total = q.questions.length;
+      const item = q.questions[state.quizIndex];
+      document.getElementById('quiz-progress-text').textContent = `${state.quizIndex + 1} / ${total}`;
+      document.getElementById('quiz-progress-bar').style.width = `${((state.quizIndex + 1) / total) * 100}%`;
+
+      const selected = state.quizAnswers[item.question_id] || '';
+      const slot = document.getElementById('quiz-card-slot');
+      slot.className = 'card quiz-q-card';
+      void slot.offsetWidth; // trigger re-animation
+      slot.innerHTML = `
+        <div style="font-size:12px; color:var(--purple); font-weight:700; margin-bottom:6px;">${q.quiz_title}</div>
+        <h3 style="font-size:20px; line-height:1.45; margin-bottom:20px;">${item.question}</h3>
+        <div>
+          ${['A', 'B', 'C', 'D'].map(k => item.options[k] ? `
+            <button class="quiz-opt ${selected === k ? 'selected' : ''}" onclick="selectOpt('${item.question_id}','${k}')">
+              <span class="quiz-opt-key">${k}</span>
+              <span>${item.options[k]}</span>
+            </button>` : '').join('')}
+        </div>
+        <div style="display:flex; justify-content:space-between; margin-top:20px;">
+          <button class="btn btn-secondary btn-sm" ${state.quizIndex === 0 ? 'disabled' : ''} onclick="prevQ()">← Sebelumnya</button>
+          ${state.quizIndex < total - 1
+            ? `<button class="btn btn-primary btn-sm" onclick="nextQ()">Lanjut →</button>`
+            : `<button class="btn btn-purple btn-sm" onclick="submitQuiz()">Kumpulkan Jawaban ✨</button>`}
+        </div>`;
+    }
+    function selectOpt(qid, key) { state.quizAnswers[qid] = key; renderQuizQuestion(); }
+    function prevQ() { if (state.quizIndex > 0) { state.quizIndex--; renderQuizQuestion(); } }
+    function nextQ() { if (state.quizIndex < state.activeQuiz.questions.length - 1) { state.quizIndex++; renderQuizQuestion(); } }
+
+    function launchConfetti() {
+      const colors = ['#037EF3', '#7552CC', '#10B981', '#F48924', '#F85A40'];
+      for (let i = 0; i < 45; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti-piece';
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.background = colors[i % colors.length];
+        el.style.animationDelay = Math.random() * 0.6 + 's';
+        el.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 3500);
+      }
+    }
+
+    async function submitQuiz() {
+      const slot = document.getElementById('quiz-card-slot');
+      slot.innerHTML = '<div style="text-align:center; padding:32px;"><h3>Menilai jawabanmu... ✨</h3></div>';
+      const res = await apiCall({
+        action: 'submit_quiz',
+        pin: state.pin,
+        quiz_id: state.activeQuiz.quiz_id,
+        answers: state.quizAnswers
+      });
+      if (!res.ok) { slot.innerHTML = `<p style="color:var(--red)">${res.error}</p>`; return; }
+
+      state.quizAttempts.push({ quiz_id: res.quiz_id, score: res.score, passed: res.passed });
+      updateStats();
+
+      if (res.passed) launchConfetti();
+      slot.className = res.passed ? 'card quiz-q-card' : 'card quiz-q-card shake';
+      slot.innerHTML = `
+        <div style="text-align:center;">
+          <div class="result-emoji">${res.passed ? '🎉' : '💪'}</div>
+          <h2 style="font-size:28px; margin-top:10px; color:${res.passed ? 'var(--green)' : 'var(--red)'};">${res.score}%</h2>
+          <p style="font-weight:700; margin-top:4px;">${res.passed ? 'LULUS! Keren banget!' : 'Belum mencapai 80%, coba lagi yuk!'}</p>
+          <p style="color:var(--muted); font-size:13px; margin:8px 0 20px;">Benar ${res.correctCount} dari ${res.total} soal.</p>
+          <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+            <button class="btn btn-secondary" onclick="startQuiz('${res.quiz_id}')">Coba Lagi</button>
+            <button class="btn btn-primary" onclick="navigate('quizzes')">Kembali ke Quiz Zone</button>
+          </div>
+        </div>`;
+    }
+
+    // --- ADMIN MODAL ---
+    function openAdminModal() { document.getElementById('admin-modal').classList.remove('hidden'); renderAdminTab('video'); }
+    function closeAdminModal() { document.getElementById('admin-modal').classList.add('hidden'); }
+    function renderAdminTab(tab) {
+      const slot = document.getElementById('admin-form-slot');
+      document.getElementById('admin-status').textContent = '';
+      if (tab === 'video') {
+        slot.innerHTML = `
+          <div style="display:grid; gap:10px;">
+            <input id="av-mod" class="field" placeholder="Modul (mis: Brand Strategy)" />
+            <input id="av-title" class="field" placeholder="Judul Video" />
+            <input id="av-dur" class="field" placeholder="Durasi (mis: 12:30)" />
+            <input id="av-yt" class="field" placeholder="YouTube Video ID (mis: dQw4w9WgXcQ)" />
+            <textarea id="av-desc" class="field" rows="3" placeholder="Deskripsi singkat"></textarea>
+            <button class="btn btn-primary" onclick="submitAdmin('admin_add_video', {module:val('av-mod'),title:val('av-title'),duration:val('av-dur'),youtube_id:val('av-yt'),description:val('av-desc')})">Simpan Video</button>
+          </div>`;
+      } else if (tab === 'article') {
+        slot.innerHTML = `
+          <div style="display:grid; gap:10px;">
+            <input id="aa-mod" class="field" placeholder="Modul" />
+            <input id="aa-title" class="field" placeholder="Judul Artikel" />
+            <input id="aa-time" class="field" placeholder="Estimasi baca (mis: 5 min)" />
+            <input id="aa-doc" class="field" placeholder="Link Google Docs (opsional)" />
+            <textarea id="aa-body" class="field" rows="4" placeholder="Isi artikel (copy dari Word/Docs)..."></textarea>
+            <button class="btn btn-purple" onclick="submitAdmin('admin_add_article', {module:val('aa-mod'),title:val('aa-title'),read_time:val('aa-time'),doc_url:val('aa-doc'),body:val('aa-body')})">Simpan Artikel</button>
+          </div>`;
+      } else if (tab === 'quiz') {
+        slot.innerHTML = `
+          <div style="display:grid; gap:8px;">
+            <input id="aq-id" class="field" placeholder="Quiz ID (mis: QUIZ-A)" />
+            <input id="aq-title" class="field" placeholder="Judul Quiz" />
+            <input id="aq-mod" class="field" placeholder="Modul" />
+            <textarea id="aq-q" class="field" rows="2" placeholder="Pertanyaan"></textarea>
+            <input id="aq-a" class="field" placeholder="Opsi A" />
+            <input id="aq-b" class="field" placeholder="Opsi B" />
+            <input id="aq-c" class="field" placeholder="Opsi C" />
+            <input id="aq-d" class="field" placeholder="Opsi D" />
+            <input id="aq-ans" class="field" placeholder="Jawaban Benar (A/B/C/D)" maxlength="1" />
+            <button class="btn btn-primary" onclick="submitAdmin('admin_add_quiz_question', {quiz_id:val('aq-id'),quiz_title:val('aq-title'),module:val('aq-mod'),question:val('aq-q'),option_a:val('aq-a'),option_b:val('aq-b'),option_c:val('aq-c'),option_d:val('aq-d'),correct_option:val('aq-ans')})">Tambah Soal</button>
+          </div>`;
       } else {
-        state.perfSortKey = key;
-        state.perfSortAsc = key !== 'value';
+        slot.innerHTML = `
+          <div style="display:grid; gap:10px;">
+            <input id="dq-src" class="field" placeholder="Quiz ID Sumber (mis: QUIZ-A)" />
+            <input id="dq-new" class="field" placeholder="Quiz ID Baru (mis: QUIZ-B)" />
+            <input id="dq-title" class="field" placeholder="Judul Quiz Baru" />
+            <button class="btn btn-purple" onclick="submitAdmin('admin_duplicate_quiz', {source_quiz_id:val('dq-src'),new_quiz_id:val('dq-new'),new_quiz_title:val('dq-title')})">Duplicate Quiz Set</button>
+          </div>`;
       }
-      renderPerfTable();
     }
-
-    function renderPerfTable() {
-      const period = document.getElementById('perfPeriodSelect').value;
-      const q = (document.getElementById('perfSearch').value || '').toLowerCase();
-      const body = document.getElementById('perfTableBody');
-      const months = ['FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
-
-      const rows = state.perfRows
-        .filter(r => {
-          const pType = String(r.period_type || '').toUpperCase();
-          const mCode = String(r.month_code || '').toUpperCase();
-          let matchPeriod = true;
-          if (period === 'ALL') matchPeriod = true;
-          else if (months.includes(period)) matchPeriod = mCode === period;
-          else matchPeriod = pType === period;
-
-          const matchLc = `${r.lc_id || ''} ${r.lc_name || ''}`.toLowerCase().includes(q);
-          return matchPeriod && matchLc;
-        })
-        .sort((a, b) => {
-          const k = state.perfSortKey;
-          const va = a[k];
-          const vb = b[k];
-          if (k === 'value') return state.perfSortAsc ? Number(va) - Number(vb) : Number(vb) - Number(va);
-          return state.perfSortAsc
-            ? String(va || '').localeCompare(String(vb || ''))
-            : String(vb || '').localeCompare(String(va || ''));
-        });
-
-      body.innerHTML = rows.map(r => `
-        <tr>
-          <td>${r.lc_name || r.lc_id}</td>
-          <td>${r.period_start || ''} - ${r.period_end || ''}</td>
-          <td>${r.metric}</td>
-          <td>${r.value}</td>
-        </tr>
-      `).join('') || '<tr><td colspan="4" class="muted">No records.</td></tr>';
-    }
-
-    async function loadXps() {
-      const skel = document.getElementById('xpsSkeleton');
-      skel.classList.remove('hidden');
-      const res = await apiGet({ action: 'xps', idToken: state.idToken });
-      skel.classList.add('hidden');
-      if (!res.ok) {
-        showToast(res.error || 'Failed to load XPS');
-        return;
-      }
-      state.xpsMembers = (res.top_members || []).slice(0, 30);
-      state.xpsLc = (res.top_lcs || []).slice(0, 10);
-      switchXpsTab('members');
-    }
-
-    function switchXpsTab(tab) {
-      document.getElementById('tabXpsMembers').classList.toggle('btn-primary', tab === 'members');
-      document.getElementById('tabXpsLc').classList.toggle('btn-primary', tab === 'lc');
-      const tbl = document.getElementById('xpsTable');
-
-      if (tab === 'members') {
-        tbl.innerHTML = `
-          <thead><tr><th>Rank</th><th>Name</th><th>LC</th><th>Role</th><th>Videos</th><th>Performance</th><th>XPS</th></tr></thead>
-          <tbody>${state.xpsMembers.map((r, i) => `
-            <tr><td>${i + 1}</td><td>${r.nickname || r.name}</td><td>${r.lc_name || r.lc_id}</td><td>${r.role_title || ''}</td><td>${r.videos_completed}</td><td>${r.performance_score}</td><td><strong>${r.total_xps}</strong></td></tr>
-          `).join('')}</tbody>
-        `;
+    const val = id => document.getElementById(id).value.trim();
+    async function submitAdmin(action, payload) {
+      const st = document.getElementById('admin-status');
+      st.style.color = 'var(--muted)'; st.textContent = 'Menyimpan ke Spreadsheet...';
+      const res = await apiCall({ action, pin: state.pin, ...payload });
+      if (res.ok) {
+        st.style.color = 'var(--green)'; st.textContent = 'Berhasil disimpan! Menyelaraskan data...';
+        await syncData();
       } else {
-        tbl.innerHTML = `
-          <thead><tr><th>Rank</th><th>LC</th><th>Videos</th><th>Performance</th><th>XPS</th></tr></thead>
-          <tbody>${state.xpsLc.map((r, i) => `
-            <tr><td>${i + 1}</td><td>${r.lc_name || r.lc_id}</td><td>${r.videos_completed}</td><td>${r.performance_score}</td><td><strong>${r.total_xps}</strong></td></tr>
-          `).join('')}</tbody>
-        `;
+        st.style.color = 'var(--red)'; st.textContent = 'Gagal: ' + res.error;
       }
     }
 
-    function fillProfileForm() {
-      document.getElementById('profEmail').value = state.profile.email || '';
-      document.getElementById('profLc').value = state.profile.lc_name || '';
-      document.getElementById('profNickname').value = state.profile.nickname || '';
-      document.getElementById('profRoleTitle').value = state.profile.role_title || '';
+    function logout() {
+      sessionStorage.removeItem('lms_pin');
+      state.pin = ''; state.member = null;
+      document.getElementById('pin-input').value = '';
+      document.getElementById('yt-iframe').src = '';
+      showView('welcome');
     }
 
-    async function saveProfile() {
-      const res = await apiPost({
-        action: 'update_profile',
-        nickname: document.getElementById('profNickname').value.trim(),
-        role_title: document.getElementById('profRoleTitle').value.trim()
-      });
-      if (!res.ok) {
-        showToast(res.error || 'Failed to update profile');
-        return;
-      }
-      state.profile.nickname = document.getElementById('profNickname').value.trim();
-      state.profile.role_title = document.getElementById('profRoleTitle').value.trim();
-      showToast('Profile updated');
-    }
-
-    function openFeedbackModal() { document.getElementById('feedbackModal').classList.remove('hidden'); }
-    function closeFeedbackModal() { document.getElementById('feedbackModal').classList.add('hidden'); }
-
-    async function submitFeedback() {
-      const message = document.getElementById('fbMessage').value.trim();
-      if (!message) return showToast('Please enter a message');
-      const res = await apiPost({
-        action: 'submit_feedback',
-        page: state.currentView,
-        category: document.getElementById('fbCategory').value,
-        message
-      });
-      if (!res.ok) return showToast(res.error || 'Failed to send feedback');
-      document.getElementById('fbMessage').value = '';
-      closeFeedbackModal();
-      showToast('Feedback recorded');
+    // Auto-login jika PIN tersimpan di sessionStorage
+    if (state.pin) {
+      apiCall({ action: 'sync', pin: state.pin }).then(data => {
+        if (data.ok) { hydrate(data); navigate('dashboard'); }
+        else showView('welcome');
+      }).catch(() => showView('welcome'));
     }
   </script>
 </body>
