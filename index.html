@@ -1,9 +1,12 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="light">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>houseofZaret — Brand & Marketing Local Learning Education Platform</title>
+  <title>houseofZaret — Brand &amp; Marketing Local Learning Education Platform</title>
+  <!-- Favicon (replaces the default globe icon in browser tabs) -->
+  <link rel="icon" type="image/png" href="https://drive.google.com/thumbnail?id=1PD00GoMmSG6eyt5aEdCDXNc6bPkCGo-Z&sz=w128" />
+  <link rel="apple-touch-icon" href="https://drive.google.com/thumbnail?id=1PD00GoMmSG6eyt5aEdCDXNc6bPkCGo-Z&sz=w256" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lato:wght@700;900&display=swap" rel="stylesheet" />
   <style>
@@ -59,20 +62,24 @@
       transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }
 
-    /* Logos */
+    /* Logos — Mobile Safe */
     .logo-vert {
-      height: 76px;
       width: auto;
+      max-width: 180px;
+      height: auto;
+      max-height: 76px;
       object-fit: contain;
       display: block;
       margin: 0 auto 14px;
       filter: drop-shadow(0 6px 14px rgba(3, 126, 243, 0.14));
     }
     .logo-nav {
-      height: 30px;
+      height: 28px;
       width: auto;
+      max-width: 120px;
       object-fit: contain;
       display: block;
+      flex-shrink: 0;
     }
     .logo-wrap {
       display: flex;
@@ -85,6 +92,7 @@
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       padding: 11px 18px; border-radius: 12px; border: none;
+      font-family: 'Inter', sans-serif;
       font-weight: 600; font-size: 14px; cursor: pointer;
       transition: transform 0.18s ease, filter 0.2s ease, background 0.2s ease;
     }
@@ -104,13 +112,50 @@
       background: var(--blue-soft); color: var(--blue);
       font-size: 12px; font-weight: 700; margin-bottom: 16px;
     }
-    .pin-input {
-      width: 100%; padding: 14px; font-size: 24px; letter-spacing: 10px;
-      text-align: center; border-radius: 14px; border: 1px solid var(--border);
-      background: var(--surface-solid); color: var(--text);
-      margin: 18px 0 12px; outline: none;
+
+    /* 5-Box Gradient PIN Input */
+    .pin-boxes {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 22px 0 12px;
     }
-    .pin-input:focus { border-color: var(--blue); box-shadow: 0 0 0 4px var(--blue-soft); }
+    .pin-box-wrap {
+      padding: 2px;
+      border-radius: 14px;
+      background: var(--border);
+      transition: background 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+    }
+    .pin-box-wrap.active,
+    .pin-box-wrap.filled {
+      background: linear-gradient(135deg, var(--blue) 0%, var(--purple) 100%);
+      box-shadow: 0 6px 18px rgba(3, 126, 243, 0.22);
+    }
+    .pin-box-wrap.active {
+      transform: translateY(-2px);
+    }
+    .pin-digit {
+      width: 54px;
+      height: 60px;
+      border: none;
+      border-radius: 12px;
+      background: var(--surface-solid);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      text-align: center;
+      outline: none;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    .pin-box-wrap.filled .pin-digit {
+      background: linear-gradient(135deg, rgba(3, 126, 243, 0.12) 0%, rgba(117, 82, 204, 0.14) 100%);
+      color: var(--blue);
+    }
+    [data-theme="dark"] .pin-box-wrap.filled .pin-digit {
+      background: linear-gradient(135deg, rgba(3, 126, 243, 0.22) 0%, rgba(117, 82, 204, 0.26) 100%);
+      color: #FFFFFF;
+    }
     .error-text { color: var(--red); font-size: 13px; margin-bottom: 12px; min-height: 18px; }
 
     /* Topbar & Nav */
@@ -123,10 +168,11 @@
     .logo span { color: var(--blue); }
     .nav-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
     .nav-tab {
+      font-family: 'Inter', sans-serif;
       padding: 8px 14px; border-radius: 10px; border: none; background: transparent;
-      color: var(--muted); font-weight: 600; font-size: 13px; cursor: pointer; transition: 0.2s;
+      color: var(--muted); font-weight: 700; font-size: 13px; cursor: pointer; transition: 0.2s;
     }
-    .nav-tab.active { background: var(--blue-soft); color: var(--blue); }
+    .nav-tab.active { background: var(--blue-soft); color: var(--blue); font-weight: 800; }
 
     /* Bento Grid */
     .bento { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; margin-bottom: 24px; }
@@ -199,6 +245,17 @@
       pointer-events: none; animation: confettiFall 2.8s linear forwards;
     }
 
+    /* Mobile Polish */
+    @media (max-width: 480px) {
+      .gate-card { padding: 32px 20px; }
+      .logo-vert { max-width: 140px; max-height: 58px; margin-bottom: 12px; }
+      .pin-boxes { gap: 8px; }
+      .pin-digit { width: 46px; height: 52px; font-size: 20px; }
+      .topbar { padding: 12px 16px; }
+      .logo-nav { height: 24px; }
+      .logo { font-size: 18px; }
+    }
+
     @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes slideIn { from { opacity: 0; transform: translateX(24px) scale(0.98); } to { opacity: 1; transform: translateX(0) scale(1); } }
     @keyframes popBounce { 0% { transform: scale(0.3); } 60% { transform: scale(1.2); } 100% { transform: scale(1); } }
@@ -214,11 +271,11 @@
     <div class="card gate-card">
       <img class="logo-vert" src="https://drive.google.com/thumbnail?id=1SxnJX7C-roqfnzfg732rWkw95I0GaUrY&sz=w1000" alt="AIESEC" />
       <div class="brand-pill">houseofZaret • BnM LMS</div>
-      <h1 style="font-size: 30px; margin-bottom: 10px;">Grow in Brand & Marketing</h1>
-      <p style="color: var(--muted); line-height: font-size: 5px; 1.65; margin-bottom: 28px;">
-        This is your Creative Hub. to learn from the past, and grow for the Future. Chin up Future Marketers!
+      <h1 style="font-family: 'Lato', sans-serif; font-weight: 900; font-size: 30px; margin-bottom: 10px;">Grow in Brand &amp; Marketing</h1>
+      <p style="color: var(--muted); font-size: 14px; line-height: 1.65; margin-bottom: 28px;">
+        This is your Creative Hub. Learn from the past, and grow for the future. Chin up, Future Marketers!
       </p>
-      <button class="btn btn-primary" style="width: 100%;" onclick="showView('pin')">Mulai Masuk →</button>
+      <button class="btn btn-primary" style="width: 100%;" onclick="showView('pin')">Get Started →</button>
     </div>
   </section>
 
@@ -227,12 +284,21 @@
     <div class="card gate-card">
       <img class="logo-vert" src="https://drive.google.com/thumbnail?id=1SxnJX7C-roqfnzfg732rWkw95I0GaUrY&sz=w1000" alt="AIESEC" />
       <div class="brand-pill">Access only for BnM Members</div>
-      <h2 style="font-size: 22px; margin-bottom: 6px;">Input your unique PIN</h2>
-      <p style="color: var(--muted); font-size: 14px;">Your activity will be stored in this website.</p>
-      <input id="pin-input" class="pin-input" type="password" inputmode="numeric" maxlength="8" placeholder="••••••" />
+      <h2 style="font-size: 22px; margin-bottom: 6px;">Enter your unique PIN</h2>
+      <p style="color: var(--muted); font-size: 14px;">Your learning progress will be saved on this platform.</p>
+
+      <!-- 5-Box Gradient PIN Input -->
+      <div class="pin-boxes" id="pin-boxes">
+        <div class="pin-box-wrap"><input class="pin-digit" type="password" inputmode="numeric" maxlength="1" aria-label="PIN digit 1" /></div>
+        <div class="pin-box-wrap"><input class="pin-digit" type="password" inputmode="numeric" maxlength="1" aria-label="PIN digit 2" /></div>
+        <div class="pin-box-wrap"><input class="pin-digit" type="password" inputmode="numeric" maxlength="1" aria-label="PIN digit 3" /></div>
+        <div class="pin-box-wrap"><input class="pin-digit" type="password" inputmode="numeric" maxlength="1" aria-label="PIN digit 4" /></div>
+        <div class="pin-box-wrap"><input class="pin-digit" type="password" inputmode="numeric" maxlength="1" aria-label="PIN digit 5" /></div>
+      </div>
+
       <div id="pin-error" class="error-text"></div>
-      <button id="pin-submit" class="btn btn-primary" style="width: 100%;" onclick="loginWithPin()">Masuk Dashboard</button>
-      <button class="btn btn-secondary" style="width: 100%; margin-top: 8px;" onclick="showView('welcome')">Kembali</button>
+      <button id="pin-submit" class="btn btn-primary" style="width: 100%;" onclick="loginWithPin()">Enter Dashboard</button>
+      <button class="btn btn-secondary" style="width: 100%; margin-top: 8px;" onclick="showView('welcome')">Back</button>
     </div>
   </section>
 
@@ -244,16 +310,16 @@
           <img class="logo-nav" src="https://drive.google.com/thumbnail?id=1SxnJX7C-roqfnzfg732rWkw95I0GaUrY&sz=w1000" alt="AIESEC" />
           <div class="logo">houseof<span>Zaret</span></div>
         </div>
-    <nav class="nav-tabs">
-          <button class="nav-tab active" data-nav="dashboard" onclick="navigate('dashboard')" style="font-family: 'Inter', sans-serif;">Dashboard</button>
-          <button class="nav-tab" data-nav="quizzes" onclick="navigate('quizzes')" style="font-family: 'Inter', sans-serif;">Quiz Zone</button>
-          <button id="nav-admin-btn" class="nav-tab hidden" onclick="openAdminModal()" style="font-family: 'Inter', sans-serif;">Admin</button>
+        <nav class="nav-tabs">
+          <button class="nav-tab active" data-nav="dashboard" onclick="navigate('dashboard')">Dashboard</button>
+          <button class="nav-tab" data-nav="quizzes" onclick="navigate('quizzes')">Quiz Zone</button>
+          <button id="nav-admin-btn" class="nav-tab hidden" onclick="openAdminModal()">Admin</button>
         </nav>
       </div>
       <div style="display:flex; align-items:center; gap:8px;">
         <button id="sync-btn" class="btn btn-secondary btn-sm" onclick="syncData()">↻ Refresh</button>
-        <button class="btn btn-ghost btn-sm" onclick="toggleTheme()" title="Ganti Tema">◐</button>
-        <button class="btn btn-secondary btn-sm" onclick="logout()">Back</button>
+        <button class="btn btn-ghost btn-sm" onclick="toggleTheme()" title="Toggle Theme">◐</button>
+        <button class="btn btn-secondary btn-sm" onclick="logout()">Log Out</button>
       </div>
     </header>
 
@@ -261,21 +327,21 @@
     <main id="view-dashboard" class="container page-enter">
       <div class="bento">
         <div class="card hero-card col-span-12">
-          <h2 id="dash-greeting" style="font-size: 26px; margin-bottom: 6px;">Halo!</h2>
-          <p id="dash-role" style="opacity: 0.9; font-size: 14px;">This is how we Grow in Brand and Marketing.</p>
+          <h2 id="dash-greeting" style="font-size: 26px; margin-bottom: 6px;">Hello!</h2>
+          <p id="dash-role" style="opacity: 0.9; font-size: 14px;">This is how we grow in Brand and Marketing.</p>
         </div>
         <div class="card col-span-4">
-          <div style="font-size: 13px; color: var(--muted);">Video is finished</div>
+          <div style="font-size: 13px; color: var(--muted);">Videos Completed</div>
           <div id="stat-video" style="font-size: 26px; font-weight: 900; color: var(--blue); margin-top: 4px;">0 / 0</div>
           <div class="progress-track"><div id="bar-video" class="progress-fill" style="width:0%"></div></div>
         </div>
         <div class="card col-span-4">
-          <div style="font-size: 13px; color: var(--muted);">Done Read</div>
+          <div style="font-size: 13px; color: var(--muted);">Articles Read</div>
           <div id="stat-article" style="font-size: 26px; font-weight: 900; color: var(--purple); margin-top: 4px;">0 / 0</div>
           <div class="progress-track"><div id="bar-article" class="progress-fill" style="width:0%"></div></div>
         </div>
         <div class="card col-span-4">
-          <div style="font-size: 13px; color: var(--muted);">Absolute Winner! You Passed.</div>
+          <div style="font-size: 13px; color: var(--muted);">Quizzes Passed</div>
           <div id="stat-quiz" style="font-size: 26px; font-weight: 900; color: var(--green); margin-top: 4px;">0 / 0</div>
           <div class="progress-track"><div id="bar-quiz" class="progress-fill" style="width:0%"></div></div>
         </div>
@@ -283,11 +349,11 @@
 
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom: 8px;">
         <h3>Video Education</h3>
-        <input id="search-input" class="search-input" style="max-width:300px" placeholder="Cari video atau artikel..." oninput="renderDashboard()" />
+        <input id="search-input" class="search-input" style="max-width:300px" placeholder="Search videos or articles..." oninput="renderDashboard()" />
       </div>
       <div id="video-grid" class="item-grid"></div>
 
-      <h3 style="margin-top: 36px;">Article & Things to Read</h3>
+      <h3 style="margin-top: 36px;">Articles &amp; Readings</h3>
       <div id="article-grid" class="item-grid"></div>
     </main>
 
@@ -302,7 +368,7 @@
             <h2 id="player-title" style="margin-top:8px"></h2>
             <p id="player-duration" style="font-size:13px; color:var(--muted); margin-top:4px"></p>
           </div>
-          <button id="toggle-video-btn" class="btn btn-primary" onclick="toggleVideoWatched()">Marked Watched</button>
+          <button id="toggle-video-btn" class="btn btn-primary" onclick="toggleVideoWatched()">Mark as Watched</button>
         </div>
         <hr style="border:none; border-top:1px solid var(--border); margin:16px 0" />
         <p id="player-desc" class="article-body"></p>
@@ -319,7 +385,7 @@
             <h2 id="art-title" style="margin-top:8px"></h2>
             <p id="art-time" style="font-size:13px; color:var(--muted); margin-top:4px"></p>
           </div>
-          <button id="toggle-art-btn" class="btn btn-purple" onclick="toggleArticleRead()">Marked Read</button>
+          <button id="toggle-art-btn" class="btn btn-purple" onclick="toggleArticleRead()">Mark as Read</button>
         </div>
         <div id="art-doc-wrap" class="media-frame hidden"><iframe id="art-doc-iframe"></iframe></div>
         <div id="art-body" class="article-body"></div>
@@ -330,7 +396,7 @@
     <main id="view-quizzes" class="container hidden page-enter">
       <div class="card hero-card" style="margin-bottom:20px;">
         <h2 style="font-size:24px;">Quiz Zone ✨</h2>
-        <p style="opacity:0.9; font-size:14px; margin-top:4px;">Choose quiz below. Minumum score <b>80%</b> to be determine passed!</p>
+        <p style="opacity:0.9; font-size:14px; margin-top:4px;">Select a quiz below. A minimum score of <b>80%</b> is required to pass.</p>
       </div>
       <div id="quiz-grid" class="item-grid"></div>
     </main>
@@ -339,7 +405,7 @@
     <main id="view-quiz-runner" class="container hidden page-enter">
       <div class="quiz-stage">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-          <button class="btn btn-secondary btn-sm" onclick="navigate('quizzes')">← List of Quiz</button>
+          <button class="btn btn-secondary btn-sm" onclick="navigate('quizzes')">← Back to Quizzes</button>
           <span id="quiz-progress-text" style="font-size:13px; font-weight:700; color:var(--muted);">1 / 5</span>
         </div>
         <div class="progress-track" style="margin-bottom:18px;"><div id="quiz-progress-bar" class="progress-fill" style="width:0%"></div></div>
@@ -352,13 +418,13 @@
   <div id="admin-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeAdminModal()">
     <div class="card modal-box">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-        <h3>Panel Admin (Tambah / Duplicate)</h3>
+        <h3>Admin Panel (Add / Duplicate)</h3>
         <button class="btn btn-ghost btn-sm" onclick="closeAdminModal()">✕</button>
       </div>
       <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:16px;">
         <button class="btn btn-secondary btn-sm" onclick="renderAdminTab('video')">+ Video</button>
-        <button class="btn btn-secondary btn-sm" onclick="renderAdminTab('article')">+ Artikel</button>
-        <button class="btn btn-secondary btn-sm" onclick="renderAdminTab('quiz')">+ Soal Quiz</button>
+        <button class="btn btn-secondary btn-sm" onclick="renderAdminTab('article')">+ Article</button>
+        <button class="btn btn-secondary btn-sm" onclick="renderAdminTab('quiz')">+ Quiz Question</button>
         <button class="btn btn-secondary btn-sm" onclick="renderAdminTab('dup')">Duplicate Quiz</button>
       </div>
       <div id="admin-form-slot"></div>
@@ -395,6 +461,60 @@
     }
     applyTheme(localStorage.getItem('lms_theme') || 'light');
 
+    // --- 5-BOX GRADIENT PIN LOGIC ---
+    const pinInputs = Array.from(document.querySelectorAll('.pin-digit'));
+
+    function getPinValue() {
+      return pinInputs.map(input => input.value).join('');
+    }
+    function clearPinBoxes() {
+      pinInputs.forEach(input => {
+        input.value = '';
+        input.parentElement.classList.remove('filled', 'active');
+      });
+    }
+
+    pinInputs.forEach((input, idx) => {
+      const wrap = input.parentElement;
+
+      input.addEventListener('focus', () => {
+        wrap.classList.add('active');
+        input.select();
+      });
+
+      input.addEventListener('blur', () => {
+        wrap.classList.remove('active');
+      });
+
+      input.addEventListener('input', (e) => {
+        const cleaned = e.target.value.replace(/\D/g, '');
+        e.target.value = cleaned.slice(-1);
+        wrap.classList.toggle('filled', e.target.value !== '');
+        if (e.target.value && idx < pinInputs.length - 1) {
+          pinInputs[idx + 1].focus();
+        }
+      });
+
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace' && !input.value && idx > 0) {
+          pinInputs[idx - 1].focus();
+        } else if (e.key === 'Enter') {
+          loginWithPin();
+        }
+      });
+
+      input.addEventListener('paste', (e) => {
+        e.preventDefault();
+        const pasted = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, pinInputs.length);
+        pasted.split('').forEach((ch, i) => {
+          pinInputs[i].value = ch;
+          pinInputs[i].parentElement.classList.add('filled');
+        });
+        const nextIdx = Math.min(pasted.length, pinInputs.length - 1);
+        pinInputs[nextIdx].focus();
+      });
+    });
+
     async function apiCall(payload) {
       const res = await fetch(API_URL, {
         method: 'POST',
@@ -407,8 +527,12 @@
     function showView(view) {
       ['view-welcome', 'view-pin', 'app-shell'].forEach(id => document.getElementById(id).classList.add('hidden'));
       if (view === 'welcome') document.getElementById('view-welcome').classList.remove('hidden');
-      else if (view === 'pin') document.getElementById('view-pin').classList.remove('hidden');
-      else document.getElementById('app-shell').classList.remove('hidden');
+      else if (view === 'pin') {
+        document.getElementById('view-pin').classList.remove('hidden');
+        setTimeout(() => pinInputs[0]?.focus(), 120);
+      } else {
+        document.getElementById('app-shell').classList.remove('hidden');
+      }
     }
 
     function navigate(page) {
@@ -433,26 +557,33 @@
       state.completedArticleIds = new Set(data.completedArticleIds || []);
       state.quizAttempts = data.quizAttempts || [];
 
-      document.getElementById('dash-greeting').textContent = `Halo, ${state.member.name}!`;
-      document.getElementById('dash-role').textContent = `${state.member.role} • This is how we Grow in Brand and Marketing.`;
+      document.getElementById('dash-greeting').textContent = `Hello, ${state.member.name}!`;
+      document.getElementById('dash-role').textContent = `${state.member.role} • This is how we grow in Brand and Marketing.`;
       document.getElementById('nav-admin-btn').classList.toggle('hidden', !state.member.isAdmin);
     }
 
     async function loginWithPin() {
-      const pin = document.getElementById('pin-input').value.trim();
+      const pin = getPinValue().trim();
       const err = document.getElementById('pin-error');
       const btn = document.getElementById('pin-submit');
-      if (!/^\d{4,8}$/.test(pin)) { err.textContent = 'Masukkan 4-8 digit angka.'; return; }
-      err.textContent = ''; btn.disabled = true; btn.textContent = 'Memeriksa...';
+      if (!/^\d{5}$/.test(pin)) {
+        err.textContent = 'Please enter your 5-digit PIN.';
+        return;
+      }
+      err.textContent = ''; btn.disabled = true; btn.textContent = 'Verifying...';
       try {
         const data = await apiCall({ action: 'login', pin });
-        if (!data.ok) { err.textContent = data.error; return; }
+        if (!data.ok) { err.textContent = data.error || 'Invalid PIN.'; return; }
         state.pin = pin;
         sessionStorage.setItem('lms_pin', pin);
         hydrate(data);
         navigate('dashboard');
-      } catch (e) { err.textContent = 'Gagal terhubung ke Apps Script.'; }
-      finally { btn.disabled = false; btn.textContent = 'Masuk Dashboard'; }
+      } catch (e) {
+        err.textContent = 'Failed to connect to the server.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Enter Dashboard';
+      }
     }
 
     async function syncData() {
@@ -490,12 +621,12 @@
           <div>
             <div style="display:flex; justify-content:space-between; gap:8px; margin-bottom:10px;">
               <span class="badge badge-module">${v.module}</span>
-              ${state.completedVideoIds.has(String(v.id)) ? '<span class="badge badge-done">Selesai</span>' : ''}
+              ${state.completedVideoIds.has(String(v.id)) ? '<span class="badge badge-done">Completed</span>' : ''}
             </div>
             <h4>${v.title}</h4>
           </div>
-          <div style="font-size:12px; color:var(--muted);">▶ Durasi: ${v.duration}</div>
-        </div>`).join('') : '<p style="color:var(--muted); font-size:14px;">Belum ada video.</p>';
+          <div style="font-size:12px; color:var(--muted);">▶ Duration: ${v.duration}</div>
+        </div>`).join('') : '<p style="color:var(--muted); font-size:14px;">No videos available yet.</p>';
 
       const arts = state.articles.filter(a => String(a.title).toLowerCase().includes(q) || String(a.module).toLowerCase().includes(q));
       document.getElementById('article-grid').innerHTML = arts.length ? arts.map(a => `
@@ -503,12 +634,12 @@
           <div>
             <div style="display:flex; justify-content:space-between; gap:8px; margin-bottom:10px;">
               <span class="badge badge-module">${a.module}</span>
-              ${state.completedArticleIds.has(String(a.id)) ? '<span class="badge badge-done">Dibaca</span>' : ''}
+              ${state.completedArticleIds.has(String(a.id)) ? '<span class="badge badge-done">Read</span>' : ''}
             </div>
             <h4>${a.title}</h4>
           </div>
-          <div style="font-size:12px; color:var(--muted);">📄 ${a.read_time || '5 min'} baca</div>
-        </div>`).join('') : '<p style="color:var(--muted); font-size:14px;">Belum ada artikel.</p>';
+          <div style="font-size:12px; color:var(--muted);">📄 ${a.read_time || '5 min'} read</div>
+        </div>`).join('') : '<p style="color:var(--muted); font-size:14px;">No articles available yet.</p>';
     }
 
     function openVideo(id) {
@@ -518,14 +649,14 @@
       document.getElementById('yt-iframe').src = `https://www.youtube.com/embed/${v.youtube_id}?rel=0&modestbranding=1`;
       document.getElementById('player-module').textContent = v.module;
       document.getElementById('player-title').textContent = v.title;
-      document.getElementById('player-duration').textContent = `Durasi: ${v.duration}`;
+      document.getElementById('player-duration').textContent = `Duration: ${v.duration}`;
       document.getElementById('player-desc').textContent = v.description || '';
       syncVideoBtn(); navigate('player');
     }
     function syncVideoBtn() {
       const done = state.completedVideoIds.has(state.currentVideoId);
       const b = document.getElementById('toggle-video-btn');
-      b.textContent = done ? '✓ Sudah Ditonton' : 'Tandai Sudah Ditonton';
+      b.textContent = done ? '✓ Watched' : 'Mark as Watched';
       b.className = done ? 'btn btn-purple' : 'btn btn-primary';
     }
     async function toggleVideoWatched() {
@@ -543,7 +674,7 @@
       state.currentArticleId = String(a.id);
       document.getElementById('art-module').textContent = a.module;
       document.getElementById('art-title').textContent = a.title;
-      document.getElementById('art-time').textContent = `${a.read_time || '5 min'} baca`;
+      document.getElementById('art-time').textContent = `${a.read_time || '5 min'} read`;
       document.getElementById('art-body').textContent = a.body || '';
       const docWrap = document.getElementById('art-doc-wrap');
       if (a.doc_url) {
@@ -555,7 +686,7 @@
     function syncArtBtn() {
       const done = state.completedArticleIds.has(state.currentArticleId);
       const b = document.getElementById('toggle-art-btn');
-      b.textContent = done ? '✓ Sudah Dibaca' : 'Tandai Sudah Dibaca';
+      b.textContent = done ? '✓ Read' : 'Mark as Read';
       b.className = done ? 'btn btn-primary' : 'btn btn-purple';
     }
     async function toggleArticleRead() {
@@ -571,7 +702,7 @@
     function renderQuizList() {
       const grid = document.getElementById('quiz-grid');
       if (!state.quizzes.length) {
-        grid.innerHTML = '<p style="color:var(--muted)">Belum ada quiz. Tambahkan lewat Spreadsheet atau Panel Admin.</p>';
+        grid.innerHTML = '<p style="color:var(--muted)">No quizzes yet. Add one via Spreadsheet or the Admin Panel.</p>';
         return;
       }
       grid.innerHTML = state.quizzes.map(q => {
@@ -583,12 +714,12 @@
             <div>
               <div style="display:flex; justify-content:space-between; gap:8px; margin-bottom:10px;">
                 <span class="badge badge-module">${q.module}</span>
-                ${passed ? '<span class="badge badge-done">LULUS</span>' : (best !== null ? `<span class="badge badge-fail">Best: ${best}%</span>` : '')}
+                ${passed ? '<span class="badge badge-done">PASSED</span>' : (best !== null ? `<span class="badge badge-fail">Best: ${best}%</span>` : '')}
               </div>
               <h4>${q.quiz_title}</h4>
-              <p style="font-size:13px; color:var(--muted); margin-top:6px;">${q.questions.length} soal • Passing grade 80%</p>
+              <p style="font-size:13px; color:var(--muted); margin-top:6px;">${q.questions.length} questions • Passing score 80%</p>
             </div>
-            <button class="btn btn-primary btn-sm" style="width:100%;">${passed ? 'Ulangi Quiz' : 'Mulai Quiz →'}</button>
+            <button class="btn btn-primary btn-sm" style="width:100%;">${passed ? 'Retake Quiz' : 'Start Quiz →'}</button>
           </div>`;
       }).join('');
     }
@@ -625,10 +756,10 @@
             </button>` : '').join('')}
         </div>
         <div style="display:flex; justify-content:space-between; margin-top:20px;">
-          <button class="btn btn-secondary btn-sm" ${state.quizIndex === 0 ? 'disabled' : ''} onclick="prevQ()">← Sebelumnya</button>
+          <button class="btn btn-secondary btn-sm" ${state.quizIndex === 0 ? 'disabled' : ''} onclick="prevQ()">← Previous</button>
           ${state.quizIndex < total - 1
-            ? `<button class="btn btn-primary btn-sm" onclick="nextQ()">Lanjut →</button>`
-            : `<button class="btn btn-purple btn-sm" onclick="submitQuiz()">Kumpulkan Jawaban ✨</button>`}
+            ? `<button class="btn btn-primary btn-sm" onclick="nextQ()">Next →</button>`
+            : `<button class="btn btn-purple btn-sm" onclick="submitQuiz()">Submit Answers ✨</button>`}
         </div>`;
     }
     function selectOpt(qid, key) { state.quizAnswers[qid] = key; renderQuizQuestion(); }
@@ -651,7 +782,7 @@
 
     async function submitQuiz() {
       const slot = document.getElementById('quiz-card-slot');
-      slot.innerHTML = '<div style="text-align:center; padding:32px;"><h3>Menilai jawabanmu... ✨</h3></div>';
+      slot.innerHTML = '<div style="text-align:center; padding:32px;"><h3>Grading your answers... ✨</h3></div>';
       const res = await apiCall({
         action: 'submit_quiz',
         pin: state.pin,
@@ -669,11 +800,11 @@
         <div style="text-align:center;">
           <div class="result-emoji">${res.passed ? '🎉' : '💪'}</div>
           <h2 style="font-size:28px; margin-top:10px; color:${res.passed ? 'var(--green)' : 'var(--red)'};">${res.score}%</h2>
-          <p style="font-weight:700; margin-top:4px;">${res.passed ? 'LULUS! Keren banget!' : 'Belum mencapai 80%, coba lagi yuk!'}</p>
-          <p style="color:var(--muted); font-size:13px; margin:8px 0 20px;">Benar ${res.correctCount} dari ${res.total} soal.</p>
+          <p style="font-weight:700; margin-top:4px;">${res.passed ? 'PASSED! Amazing work!' : 'Almost there! Score 80% to pass.'}</p>
+          <p style="color:var(--muted); font-size:13px; margin:8px 0 20px;">You got ${res.correctCount} out of ${res.total} correct.</p>
           <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
-            <button class="btn btn-secondary" onclick="startQuiz('${res.quiz_id}')">Coba Lagi</button>
-            <button class="btn btn-primary" onclick="navigate('quizzes')">Kembali ke Quiz Zone</button>
+            <button class="btn btn-secondary" onclick="startQuiz('${res.quiz_id}')">Try Again</button>
+            <button class="btn btn-primary" onclick="navigate('quizzes')">Back to Quiz Zone</button>
           </div>
         </div>`;
     }
@@ -687,43 +818,43 @@
       if (tab === 'video') {
         slot.innerHTML = `
           <div style="display:grid; gap:10px;">
-            <input id="av-mod" class="field" placeholder="Modul (mis: Brand Strategy)" />
-            <input id="av-title" class="field" placeholder="Judul Video" />
-            <input id="av-dur" class="field" placeholder="Durasi (mis: 12:30)" />
-            <input id="av-yt" class="field" placeholder="YouTube Video ID (mis: dQw4w9WgXcQ)" />
-            <textarea id="av-desc" class="field" rows="3" placeholder="Deskripsi singkat"></textarea>
-            <button class="btn btn-primary" onclick="submitAdmin('admin_add_video', {module:val('av-mod'),title:val('av-title'),duration:val('av-dur'),youtube_id:val('av-yt'),description:val('av-desc')})">Simpan Video</button>
+            <input id="av-mod" class="field" placeholder="Module (e.g., Brand Strategy)" />
+            <input id="av-title" class="field" placeholder="Video Title" />
+            <input id="av-dur" class="field" placeholder="Duration (e.g., 12:30)" />
+            <input id="av-yt" class="field" placeholder="YouTube Video ID (e.g., dQw4w9WgXcQ)" />
+            <textarea id="av-desc" class="field" rows="3" placeholder="Short description"></textarea>
+            <button class="btn btn-primary" onclick="submitAdmin('admin_add_video', {module:val('av-mod'),title:val('av-title'),duration:val('av-dur'),youtube_id:val('av-yt'),description:val('av-desc')})">Save Video</button>
           </div>`;
       } else if (tab === 'article') {
         slot.innerHTML = `
           <div style="display:grid; gap:10px;">
-            <input id="aa-mod" class="field" placeholder="Modul" />
-            <input id="aa-title" class="field" placeholder="Judul Artikel" />
-            <input id="aa-time" class="field" placeholder="Estimasi baca (mis: 5 min)" />
-            <input id="aa-doc" class="field" placeholder="Link Google Docs (opsional)" />
-            <textarea id="aa-body" class="field" rows="4" placeholder="Isi artikel (copy dari Word/Docs)..."></textarea>
-            <button class="btn btn-purple" onclick="submitAdmin('admin_add_article', {module:val('aa-mod'),title:val('aa-title'),read_time:val('aa-time'),doc_url:val('aa-doc'),body:val('aa-body')})">Simpan Artikel</button>
+            <input id="aa-mod" class="field" placeholder="Module" />
+            <input id="aa-title" class="field" placeholder="Article Title" />
+            <input id="aa-time" class="field" placeholder="Read time (e.g., 5 min)" />
+            <input id="aa-doc" class="field" placeholder="Google Docs Link (optional)" />
+            <textarea id="aa-body" class="field" rows="4" placeholder="Article content..."></textarea>
+            <button class="btn btn-purple" onclick="submitAdmin('admin_add_article', {module:val('aa-mod'),title:val('aa-title'),read_time:val('aa-time'),doc_url:val('aa-doc'),body:val('aa-body')})">Save Article</button>
           </div>`;
       } else if (tab === 'quiz') {
         slot.innerHTML = `
           <div style="display:grid; gap:8px;">
-            <input id="aq-id" class="field" placeholder="Quiz ID (mis: QUIZ-A)" />
-            <input id="aq-title" class="field" placeholder="Judul Quiz" />
-            <input id="aq-mod" class="field" placeholder="Modul" />
-            <textarea id="aq-q" class="field" rows="2" placeholder="Pertanyaan"></textarea>
-            <input id="aq-a" class="field" placeholder="Opsi A" />
-            <input id="aq-b" class="field" placeholder="Opsi B" />
-            <input id="aq-c" class="field" placeholder="Opsi C" />
-            <input id="aq-d" class="field" placeholder="Opsi D" />
-            <input id="aq-ans" class="field" placeholder="Jawaban Benar (A/B/C/D)" maxlength="1" />
-            <button class="btn btn-primary" onclick="submitAdmin('admin_add_quiz_question', {quiz_id:val('aq-id'),quiz_title:val('aq-title'),module:val('aq-mod'),question:val('aq-q'),option_a:val('aq-a'),option_b:val('aq-b'),option_c:val('aq-c'),option_d:val('aq-d'),correct_option:val('aq-ans')})">Tambah Soal</button>
+            <input id="aq-id" class="field" placeholder="Quiz ID (e.g., QUIZ-A)" />
+            <input id="aq-title" class="field" placeholder="Quiz Title" />
+            <input id="aq-mod" class="field" placeholder="Module" />
+            <textarea id="aq-q" class="field" rows="2" placeholder="Question"></textarea>
+            <input id="aq-a" class="field" placeholder="Option A" />
+            <input id="aq-b" class="field" placeholder="Option B" />
+            <input id="aq-c" class="field" placeholder="Option C" />
+            <input id="aq-d" class="field" placeholder="Option D" />
+            <input id="aq-ans" class="field" placeholder="Correct Option (A/B/C/D)" maxlength="1" />
+            <button class="btn btn-primary" onclick="submitAdmin('admin_add_quiz_question', {quiz_id:val('aq-id'),quiz_title:val('aq-title'),module:val('aq-mod'),question:val('aq-q'),option_a:val('aq-a'),option_b:val('aq-b'),option_c:val('aq-c'),option_d:val('aq-d'),correct_option:val('aq-ans')})">Add Question</button>
           </div>`;
       } else {
         slot.innerHTML = `
           <div style="display:grid; gap:10px;">
-            <input id="dq-src" class="field" placeholder="Quiz ID Sumber (mis: QUIZ-A)" />
-            <input id="dq-new" class="field" placeholder="Quiz ID Baru (mis: QUIZ-B)" />
-            <input id="dq-title" class="field" placeholder="Judul Quiz Baru" />
+            <input id="dq-src" class="field" placeholder="Source Quiz ID (e.g., QUIZ-A)" />
+            <input id="dq-new" class="field" placeholder="New Quiz ID (e.g., QUIZ-B)" />
+            <input id="dq-title" class="field" placeholder="New Quiz Title" />
             <button class="btn btn-purple" onclick="submitAdmin('admin_duplicate_quiz', {source_quiz_id:val('dq-src'),new_quiz_id:val('dq-new'),new_quiz_title:val('dq-title')})">Duplicate Quiz Set</button>
           </div>`;
       }
@@ -731,25 +862,25 @@
     const val = id => document.getElementById(id).value.trim();
     async function submitAdmin(action, payload) {
       const st = document.getElementById('admin-status');
-      st.style.color = 'var(--muted)'; st.textContent = 'Menyimpan ke Spreadsheet...';
+      st.style.color = 'var(--muted)'; st.textContent = 'Saving to Spreadsheet...';
       const res = await apiCall({ action, pin: state.pin, ...payload });
       if (res.ok) {
-        st.style.color = 'var(--green)'; st.textContent = 'Berhasil disimpan! Menyelaraskan data...';
+        st.style.color = 'var(--green)'; st.textContent = 'Saved successfully! Syncing data...';
         await syncData();
       } else {
-        st.style.color = 'var(--red)'; st.textContent = 'Gagal: ' + res.error;
+        st.style.color = 'var(--red)'; st.textContent = 'Failed: ' + res.error;
       }
     }
 
     function logout() {
       sessionStorage.removeItem('lms_pin');
       state.pin = ''; state.member = null;
-      document.getElementById('pin-input').value = '';
+      clearPinBoxes();
       document.getElementById('yt-iframe').src = '';
       showView('welcome');
     }
 
-    // Auto-login jika PIN tersimpan di sessionStorage
+    // Auto-login if PIN is saved in sessionStorage
     if (state.pin) {
       apiCall({ action: 'sync', pin: state.pin }).then(data => {
         if (data.ok) { hydrate(data); navigate('dashboard'); }
