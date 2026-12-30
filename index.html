@@ -8,7 +8,7 @@
   <link rel="icon" type="image/png" href="https://drive.google.com/thumbnail?id=1PD00GoMmSG6eyt5aEdCDXNc6bPkCGo-Z&sz=w128" />
   <link rel="apple-touch-icon" href="https://drive.google.com/thumbnail?id=1PD00GoMmSG6eyt5aEdCDXNc6bPkCGo-Z&sz=w256" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lato:wght@700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=Lato:wght@700;900&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #F3F5FA;
@@ -131,9 +131,7 @@
       background: linear-gradient(135deg, var(--blue) 0%, var(--purple) 100%);
       box-shadow: 0 6px 18px rgba(3, 126, 243, 0.22);
     }
-    .pin-box-wrap.active {
-      transform: translateY(-2px);
-    }
+    .pin-box-wrap.active { transform: translateY(-2px); }
     .pin-digit {
       width: 54px;
       height: 60px;
@@ -208,7 +206,83 @@
     /* Player & Article */
     .media-frame { position: relative; width: 100%; padding-top: 56.25%; border-radius: 16px; overflow: hidden; background: #000; margin-bottom: 18px; }
     .media-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-    .article-body { line-height: 1.78; font-size: 15px; white-space: pre-wrap; }
+    .article-body { line-height: 1.78; font-size: 15px; overflow-wrap: anywhere; }
+    .article-body img { max-width: 100%; height: auto; border-radius: 12px; margin: 12px 0; display: block; }
+    .article-body blockquote {
+      border-left: 4px solid var(--blue);
+      padding-left: 14px;
+      color: var(--muted);
+      margin: 12px 0;
+    }
+    .article-body ul, .article-body ol { padding-left: 24px; margin: 10px 0; }
+    .article-body a { color: var(--blue); text-decoration: underline; }
+
+    /* Article Edit Button & Rich Text Editor */
+    .edit-fab {
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 5px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: 0.18s ease;
+    }
+    .edit-fab:hover { border-color: var(--blue); color: var(--blue); }
+
+    .rte-wrap {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--surface-solid);
+    }
+    .rte-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 10px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.03);
+      align-items: center;
+    }
+    [data-theme="dark"] .rte-toolbar { background: rgba(255, 255, 255, 0.04); }
+    .rte-btn, .rte-select, .rte-color {
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .rte-btn:hover { border-color: var(--blue); color: var(--blue); }
+    .rte-color { width: 34px; padding: 2px; }
+    .rte-editor {
+      min-height: 240px;
+      max-height: 420px;
+      overflow-y: auto;
+      padding: 16px;
+      outline: none;
+      line-height: 1.75;
+      font-size: 15px;
+    }
+    .rte-editor img { max-width: 100%; height: auto; border-radius: 12px; margin: 10px 0; }
+    .rte-editor blockquote {
+      border-left: 4px solid var(--blue);
+      padding-left: 14px;
+      color: var(--muted);
+      margin: 10px 0;
+    }
 
     /* Quiz Animations */
     .quiz-stage { max-width: 720px; margin: 0 auto; }
@@ -237,7 +311,7 @@
       backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center;
       padding: 16px; z-index: 60;
     }
-    .modal-box { max-width: 560px; width: 100%; max-height: 90vh; overflow-y: auto; }
+    .modal-box { max-width: 720px; width: 100%; max-height: 90vh; overflow-y: auto; }
 
     /* Confetti */
     .confetti-piece {
@@ -385,7 +459,10 @@
             <h2 id="art-title" style="margin-top:8px"></h2>
             <p id="art-time" style="font-size:13px; color:var(--muted); margin-top:4px"></p>
           </div>
-          <button id="toggle-art-btn" class="btn btn-purple" onclick="toggleArticleRead()">Mark as Read</button>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button id="edit-art-btn" class="btn btn-secondary hidden" onclick="openEditArticleModal(state.currentArticleId)">✏️ Edit Article</button>
+            <button id="toggle-art-btn" class="btn btn-purple" onclick="toggleArticleRead()">Mark as Read</button>
+          </div>
         </div>
         <div id="art-doc-wrap" class="media-frame hidden"><iframe id="art-doc-iframe"></iframe></div>
         <div id="art-body" class="article-body"></div>
@@ -418,7 +495,7 @@
   <div id="admin-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeAdminModal()">
     <div class="card modal-box">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-        <h3>Admin Panel (Add / Duplicate)</h3>
+        <h3 id="admin-modal-title">Admin Panel (Add / Duplicate)</h3>
         <button class="btn btn-ghost btn-sm" onclick="closeAdminModal()">✕</button>
       </div>
       <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:16px;">
@@ -632,9 +709,12 @@
       document.getElementById('article-grid').innerHTML = arts.length ? arts.map(a => `
         <div class="card item-card" onclick="openArticle('${a.id}')">
           <div>
-            <div style="display:flex; justify-content:space-between; gap:8px; margin-bottom:10px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
               <span class="badge badge-module">${a.module}</span>
-              ${state.completedArticleIds.has(String(a.id)) ? '<span class="badge badge-done">Read</span>' : ''}
+              <div style="display:flex; align-items:center; gap:6px;">
+                ${state.completedArticleIds.has(String(a.id)) ? '<span class="badge badge-done">Read</span>' : ''}
+                ${state.member?.isAdmin ? `<button type="button" class="edit-fab" title="Edit Article" onclick="event.stopPropagation(); openEditArticleModal('${a.id}')">✏️ Edit</button>` : ''}
+              </div>
             </div>
             <h4>${a.title}</h4>
           </div>
@@ -642,77 +722,100 @@
         </div>`).join('') : '<p style="color:var(--muted); font-size:14px;">No articles available yet.</p>';
     }
 
-   function extractYouTubeId(raw) {
-  const s = String(raw || '').trim();
-  const match = s.match(/(?:v=|\/embed\/|youtu\.be\/)([A-Za-z0-9_-]{11})/);
-  return match ? match[1] : s.split('&')[0];
-}
+    function extractYouTubeId(raw) {
+      const s = String(raw || '').trim();
+      const match = s.match(/(?:v=|\/embed\/|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+      return match ? match[1] : s.split('&')[0];
+    }
 
-function openVideo(id) {
-  const v = state.videos.find(x => String(x.id) === String(id));
-  if (!v) return;
-  const ytId = extractYouTubeId(v.youtube_id);
-  state.currentVideoId = String(v.id);
+    function openVideo(id) {
+      const v = state.videos.find(x => String(x.id) === String(id));
+      if (!v) return;
+      const ytId = extractYouTubeId(v.youtube_id);
+      state.currentVideoId = String(v.id);
 
-  document.getElementById('player-module').textContent = v.module;
-  document.getElementById('player-title').textContent = v.title;
-  document.getElementById('player-duration').textContent = `Duration: ${v.duration}`;
-  document.getElementById('player-desc').textContent = v.description || '';
-  syncVideoBtn();
+      document.getElementById('player-module').textContent = v.module;
+      document.getElementById('player-title').textContent = v.title;
+      document.getElementById('player-duration').textContent = `Duration: ${v.duration}`;
+      document.getElementById('player-desc').textContent = v.description || '';
+      syncVideoBtn();
 
-  navigate('player');
+      navigate('player');
 
-  const iframe = document.getElementById('yt-iframe');
-  iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
-  iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-  iframe.src = ytId
-    ? `https://www.youtube.com/embed/${encodeURIComponent(ytId)}?rel=0&modestbranding=1`
-    : '';
-}
-function syncVideoBtn() {
-  const done = state.completedVideoIds.has(state.currentVideoId);
-  const b = document.getElementById('toggle-video-btn');
-  b.textContent = done ? '✓ Watched' : 'Mark as Watched';
-  b.className = done ? 'btn btn-purple' : 'btn btn-primary';
-}
-async function toggleVideoWatched() {
-  const res = await apiCall({ action: 'toggle_video_progress', pin: state.pin, video_id: state.currentVideoId });
-  if (res.ok) {
-    if (res.completed) state.completedVideoIds.add(state.currentVideoId);
-    else state.completedVideoIds.delete(state.currentVideoId);
-    syncVideoBtn(); updateStats();
-  }
-}
+      const iframe = document.getElementById('yt-iframe');
+      iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+      iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+      iframe.src = ytId
+        ? `https://www.youtube.com/embed/${encodeURIComponent(ytId)}?rel=0&modestbranding=1`
+        : '';
+    }
+    function syncVideoBtn() {
+      const done = state.completedVideoIds.has(state.currentVideoId);
+      const b = document.getElementById('toggle-video-btn');
+      b.textContent = done ? '✓ Watched' : 'Mark as Watched';
+      b.className = done ? 'btn btn-purple' : 'btn btn-primary';
+    }
+    async function toggleVideoWatched() {
+      const res = await apiCall({ action: 'toggle_video_progress', pin: state.pin, video_id: state.currentVideoId });
+      if (res.ok) {
+        if (res.completed) state.completedVideoIds.add(state.currentVideoId);
+        else state.completedVideoIds.delete(state.currentVideoId);
+        syncVideoBtn(); updateStats();
+      }
+    }
 
-function openArticle(id) {
-  const a = state.articles.find(x => String(x.id) === String(id));
-  if (!a) return;
-  state.currentArticleId = String(a.id);
-  document.getElementById('art-module').textContent = a.module;
-  document.getElementById('art-title').textContent = a.title;
-  document.getElementById('art-time').textContent = `${a.read_time || '5 min'} read`;
-  document.getElementById('art-body').textContent = a.body || '';
-  const docWrap = document.getElementById('art-doc-wrap');
-  if (a.doc_url) {
-    docWrap.classList.remove('hidden');
-    document.getElementById('art-doc-iframe').src = a.doc_url.replace('/edit', '/preview');
-  } else docWrap.classList.add('hidden');
-  syncArtBtn(); navigate('article');
-}
-function syncArtBtn() {
-  const done = state.completedArticleIds.has(state.currentArticleId);
-  const b = document.getElementById('toggle-art-btn');
-  b.textContent = done ? '✓ Read' : 'Mark as Read';
-  b.className = done ? 'btn btn-primary' : 'btn btn-purple';
-}
-async function toggleArticleRead() {
-  const res = await apiCall({ action: 'toggle_article_progress', pin: state.pin, article_id: state.currentArticleId });
-  if (res.ok) {
-    if (res.completed) state.completedArticleIds.add(state.currentArticleId);
-    else state.completedArticleIds.delete(state.currentArticleId);
-    syncArtBtn(); updateStats();
-  }
-}
+    function sanitizeArticleHtml(rawHtml) {
+      const raw = String(rawHtml || '');
+      const isHtml = /<[a-z][\s\S]*>/i.test(raw);
+      const template = document.createElement('template');
+      template.innerHTML = isHtml ? raw : raw.replace(/\n/g, '<br>');
+
+      template.content.querySelectorAll('script, iframe, object, embed, form, input, button').forEach(el => el.remove());
+      template.content.querySelectorAll('*').forEach(el => {
+        Array.from(el.attributes).forEach(attr => {
+          const name = attr.name.toLowerCase();
+          const val = attr.value.trim().toLowerCase();
+          if (name.startsWith('on')) el.removeAttribute(attr.name);
+          if ((name === 'href' || name === 'src') && val.startsWith('javascript:')) el.removeAttribute(attr.name);
+        });
+        if (el.tagName === 'A') {
+          el.setAttribute('target', '_blank');
+          el.setAttribute('rel', 'noopener noreferrer');
+        }
+      });
+      return template.innerHTML;
+    }
+
+    function openArticle(id) {
+      const a = state.articles.find(x => String(x.id) === String(id));
+      if (!a) return;
+      state.currentArticleId = String(a.id);
+      document.getElementById('art-module').textContent = a.module;
+      document.getElementById('art-title').textContent = a.title;
+      document.getElementById('art-time').textContent = `${a.read_time || '5 min'} read`;
+      document.getElementById('art-body').innerHTML = sanitizeArticleHtml(a.body || '');
+      document.getElementById('edit-art-btn')?.classList.toggle('hidden', !state.member?.isAdmin);
+      const docWrap = document.getElementById('art-doc-wrap');
+      if (a.doc_url) {
+        docWrap.classList.remove('hidden');
+        document.getElementById('art-doc-iframe').src = a.doc_url.replace('/edit', '/preview');
+      } else docWrap.classList.add('hidden');
+      syncArtBtn(); navigate('article');
+    }
+    function syncArtBtn() {
+      const done = state.completedArticleIds.has(state.currentArticleId);
+      const b = document.getElementById('toggle-art-btn');
+      b.textContent = done ? '✓ Read' : 'Mark as Read';
+      b.className = done ? 'btn btn-primary' : 'btn btn-purple';
+    }
+    async function toggleArticleRead() {
+      const res = await apiCall({ action: 'toggle_article_progress', pin: state.pin, article_id: state.currentArticleId });
+      if (res.ok) {
+        if (res.completed) state.completedArticleIds.add(state.currentArticleId);
+        else state.completedArticleIds.delete(state.currentArticleId);
+        syncArtBtn(); updateStats();
+      }
+    }
 
     // --- QUIZ ZONE ---
     function renderQuizList() {
@@ -825,10 +928,161 @@ async function toggleArticleRead() {
         </div>`;
     }
 
+    // --- RICH TEXT EDITOR HELPERS ---
+    let rteSavedRange = null;
+
+    function toDirectImageUrl(rawUrl) {
+      const url = String(rawUrl || '').trim();
+      const driveMatch = url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (url.includes('drive.google.com') && driveMatch) {
+        return `https://drive.google.com/thumbnail?id=${driveMatch[1]}&sz=w1200`;
+      }
+      return url;
+    }
+
+    function saveRteSelection() {
+      const sel = window.getSelection();
+      const editor = document.getElementById('rte-editor');
+      if (sel && sel.rangeCount > 0 && editor && editor.contains(sel.anchorNode)) {
+        rteSavedRange = sel.getRangeAt(0).cloneRange();
+      }
+    }
+
+    function restoreRteSelection() {
+      const editor = document.getElementById('rte-editor');
+      if (!editor) return;
+      editor.focus();
+      if (rteSavedRange) {
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(rteSavedRange);
+      }
+    }
+
+    function rteCmd(cmd, value = null) {
+      restoreRteSelection();
+      document.execCommand(cmd, false, value);
+      saveRteSelection();
+    }
+
+    function rteInsertLink() {
+      const url = prompt('Enter URL (https://...):');
+      if (!url) return;
+      rteCmd('createLink', url.trim());
+    }
+
+    function rteInsertImage() {
+      const raw = prompt('Paste image URL or Google Drive file link:');
+      if (!raw) return;
+      const src = toDirectImageUrl(raw);
+      restoreRteSelection();
+      document.execCommand('insertHTML', false, `<img src="${src}" alt="Article image" />`);
+      saveRteSelection();
+    }
+
+    function buildRichEditorHtml(initialHtml = '') {
+      return `
+        <div class="rte-wrap">
+          <div class="rte-toolbar" onmousedown="saveRteSelection()">
+            <select class="rte-select" onchange="rteCmd('fontName', this.value); this.selectedIndex = 0;">
+              <option value="">Font</option>
+              <option value="Inter, sans-serif">Inter</option>
+              <option value="Lato, sans-serif">Lato</option>
+              <option value="Poppins, sans-serif">Poppins</option>
+              <option value="EB Garamond, serif">EB Garamond</option>
+              <option value="Georgia, serif">Georgia</option>
+              <option value="monospace">Monospace</option>
+            </select>
+            <select class="rte-select" onchange="rteCmd('fontSize', this.value); this.selectedIndex = 0;">
+              <option value="">Size</option>
+              <option value="2">Small</option>
+              <option value="3">Normal</option>
+              <option value="5">Large</option>
+              <option value="6">Heading</option>
+            </select>
+            <button type="button" class="rte-btn" onclick="rteCmd('bold')"><b>B</b></button>
+            <button type="button" class="rte-btn" onclick="rteCmd('italic')"><i>I</i></button>
+            <button type="button" class="rte-btn" onclick="rteCmd('underline')"><u>U</u></button>
+            <button type="button" class="rte-btn" onclick="rteCmd('strikeThrough')"><s>S</s></button>
+            <input type="color" class="rte-color" title="Text color" onchange="rteCmd('foreColor', this.value)" />
+            <input type="color" class="rte-color" value="#FEF08A" title="Highlight" onchange="rteCmd('hiliteColor', this.value)" />
+            <button type="button" class="rte-btn" onclick="rteCmd('justifyLeft')">Left</button>
+            <button type="button" class="rte-btn" onclick="rteCmd('justifyCenter')">Center</button>
+            <button type="button" class="rte-btn" onclick="rteCmd('justifyRight')">Right</button>
+            <button type="button" class="rte-btn" onclick="rteCmd('justifyFull')">Justify</button>
+            <button type="button" class="rte-btn" onclick="rteCmd('insertUnorderedList')">• List</button>
+            <button type="button" class="rte-btn" onclick="rteCmd('insertOrderedList')">1. List</button>
+            <button type="button" class="rte-btn" onclick="rteCmd('formatBlock', 'BLOCKQUOTE')">Quote</button>
+            <button type="button" class="rte-btn" onclick="rteInsertLink()">🔗 Link</button>
+            <button type="button" class="rte-btn" onclick="rteInsertImage()">🖼️ Image</button>
+            <button type="button" class="rte-btn" onclick="rteCmd('undo')">↶</button>
+            <button type="button" class="rte-btn" onclick="rteCmd('redo')">↷</button>
+            <button type="button" class="rte-btn" onclick="rteCmd('removeFormat')">Clear</button>
+          </div>
+          <div id="rte-editor" class="rte-editor" contenteditable="true" onkeyup="saveRteSelection()" onclick="saveRteSelection()">${initialHtml}</div>
+        </div>
+      `;
+    }
+
+    function openEditArticleModal(articleId) {
+      const art = state.articles.find(a => String(a.id) === String(articleId));
+      if (!art) return;
+      rteSavedRange = null;
+      document.getElementById('admin-modal').classList.remove('hidden');
+      document.getElementById('admin-modal-title').textContent = `Edit Article — ${art.title}`;
+      document.getElementById('admin-status').textContent = '';
+
+      const initialContent = sanitizeArticleHtml(art.body || '');
+
+      document.getElementById('admin-form-slot').innerHTML = `
+        <div style="display:grid; gap:10px;">
+          <input id="ea-mod" class="field" value="${(art.module || '').replace(/"/g, '&quot;')}" placeholder="Module" />
+          <input id="ea-title" class="field" value="${(art.title || '').replace(/"/g, '&quot;')}" placeholder="Article Title" />
+          <input id="ea-time" class="field" value="${(art.read_time || '5 min').replace(/"/g, '&quot;')}" placeholder="Read time (e.g., 5 min)" />
+          <input id="ea-doc" class="field" value="${(art.doc_url || '').replace(/"/g, '&quot;')}" placeholder="Google Docs Link (optional)" />
+          ${buildRichEditorHtml(initialContent)}
+          <button type="button" class="btn btn-primary" onclick="saveEditedArticle('${art.id}')">Save Changes</button>
+        </div>
+      `;
+    }
+
+    async function saveEditedArticle(id) {
+      const bodyHtml = sanitizeArticleHtml(document.getElementById('rte-editor')?.innerHTML.trim() || '');
+      const payload = {
+        id,
+        module: val('ea-mod'),
+        title: val('ea-title'),
+        read_time: val('ea-time'),
+        doc_url: val('ea-doc'),
+        body: bodyHtml
+      };
+      const st = document.getElementById('admin-status');
+      st.style.color = 'var(--muted)';
+      st.textContent = 'Updating article...';
+
+      const res = await apiCall({ action: 'admin_update_article', pin: state.pin, ...payload });
+      if (res.ok) {
+        const idx = state.articles.findIndex(a => String(a.id) === String(id));
+        if (idx !== -1) state.articles[idx] = { ...state.articles[idx], ...payload };
+        renderDashboard();
+        if (state.currentArticleId === String(id)) openArticle(id);
+        st.style.color = 'var(--green)';
+        st.textContent = 'Article updated!';
+      } else {
+        st.style.color = 'var(--red)';
+        st.textContent = 'Failed: ' + (res.error || 'Check Apps Script handler for admin_update_article');
+      }
+    }
+
     // --- ADMIN MODAL ---
-    function openAdminModal() { document.getElementById('admin-modal').classList.remove('hidden'); renderAdminTab('video'); }
+    function openAdminModal() {
+      document.getElementById('admin-modal-title').textContent = 'Admin Panel (Add / Duplicate)';
+      document.getElementById('admin-modal').classList.remove('hidden');
+      renderAdminTab('video');
+    }
     function closeAdminModal() { document.getElementById('admin-modal').classList.add('hidden'); }
     function renderAdminTab(tab) {
+      rteSavedRange = null;
       const slot = document.getElementById('admin-form-slot');
       document.getElementById('admin-status').textContent = '';
       if (tab === 'video') {
@@ -837,7 +1091,7 @@ async function toggleArticleRead() {
             <input id="av-mod" class="field" placeholder="Module (e.g., Brand Strategy)" />
             <input id="av-title" class="field" placeholder="Video Title" />
             <input id="av-dur" class="field" placeholder="Duration (e.g., 12:30)" />
-            <input id="av-yt" class="field" placeholder="YouTube Video ID (e.g., dQw4w9WgXcQ)" />
+            <input id="av-yt" class="field" placeholder="YouTube Video ID or URL (e.g., dQw4w9WgXcQ)" />
             <textarea id="av-desc" class="field" rows="3" placeholder="Short description"></textarea>
             <button class="btn btn-primary" onclick="submitAdmin('admin_add_video', {module:val('av-mod'),title:val('av-title'),duration:val('av-dur'),youtube_id:extractYouTubeId(val('av-yt')),description:val('av-desc')})">Save Video</button>
           </div>`;
@@ -848,8 +1102,8 @@ async function toggleArticleRead() {
             <input id="aa-title" class="field" placeholder="Article Title" />
             <input id="aa-time" class="field" placeholder="Read time (e.g., 5 min)" />
             <input id="aa-doc" class="field" placeholder="Google Docs Link (optional)" />
-            <textarea id="aa-body" class="field" rows="4" placeholder="Article content..."></textarea>
-            <button class="btn btn-purple" onclick="submitAdmin('admin_add_article', {module:val('aa-mod'),title:val('aa-title'),read_time:val('aa-time'),doc_url:val('aa-doc'),body:val('aa-body')})">Save Article</button>
+            ${buildRichEditorHtml('')}
+            <button class="btn btn-purple" onclick="submitAdmin('admin_add_article', {module:val('aa-mod'),title:val('aa-title'),read_time:val('aa-time'),doc_url:val('aa-doc'),body:sanitizeArticleHtml(document.getElementById('rte-editor')?.innerHTML.trim() || '')})">Save Article</button>
           </div>`;
       } else if (tab === 'quiz') {
         slot.innerHTML = `
