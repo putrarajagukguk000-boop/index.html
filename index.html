@@ -642,16 +642,29 @@
         </div>`).join('') : '<p style="color:var(--muted); font-size:14px;">No articles available yet.</p>';
     }
 
-    function openVideo(id) {
-      const v = state.videos.find(x => String(x.id) === String(id));
-      if (!v) return;
-      state.currentVideoId = String(v.id);
-      document.getElementById('yt-iframe').src = `https://www.youtube.com/embed/${v.youtube_id}?rel=0&modestbranding=1`;
-      document.getElementById('player-module').textContent = v.module;
-      document.getElementById('player-title').textContent = v.title;
-      document.getElementById('player-duration').textContent = `Duration: ${v.duration}`;
-      document.getElementById('player-desc').textContent = v.description || '';
-      syncVideoBtn(); navigate('player');
+   function extractYouTubeId(raw) {
+  const s = String(raw || '').trim();
+  const match = s.match(/(?:v=|\/embed\/|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+  return match ? match[1] : s.split('&')[0];
+}
+
+function openVideo(id) {
+  const v = state.videos.find(x => String(x.id) === String(id));
+  if (!v) return;
+  const ytId = extractYouTubeId(v.youtube_id);
+  state.currentVideoId = String(v.id);
+
+  const iframe = document.getElementById('yt-iframe');
+  iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+  iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+  iframe.src = `https://www.youtube.com/embed/${encodeURIComponent(ytId)}?rel=0&modestbranding=1`;
+
+  document.getElementById('player-module').textContent = v.module;
+  document.getElementById('player-title').textContent = v.title;
+  document.getElementById('player-duration').textContent = `Duration: ${v.duration}`;
+  document.getElementById('player-desc').textContent = v.description || '';
+  syncVideoBtn();
+  navigate('player');
     }
     function syncVideoBtn() {
       const done = state.completedVideoIds.has(state.currentVideoId);
@@ -823,7 +836,7 @@
             <input id="av-dur" class="field" placeholder="Duration (e.g., 12:30)" />
             <input id="av-yt" class="field" placeholder="YouTube Video ID (e.g., dQw4w9WgXcQ)" />
             <textarea id="av-desc" class="field" rows="3" placeholder="Short description"></textarea>
-            <button class="btn btn-primary" onclick="submitAdmin('admin_add_video', {module:val('av-mod'),title:val('av-title'),duration:val('av-dur'),youtube_id:val('av-yt'),description:val('av-desc')})">Save Video</button>
+            <button class="btn btn-primary" onclick="submitAdmin('admin_add_video', {module:val('av-mod'),title:val('av-title'),duration:val('av-dur'),youtube_id:extractYouTubeId(val('av-yt')),description:val('av-desc')})">Save Video</button>
           </div>`;
       } else if (tab === 'article') {
         slot.innerHTML = `
